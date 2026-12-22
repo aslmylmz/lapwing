@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Privacy Badger's lists, ready to load in Settings › Guard › Your lists: a block list and a cookie list, in `extras/privacy-badger/`. They come from EFF's Privacy Badger, keep its license (GNU GPL, version 3 or later) and are not part of the extension. `npm run lists:privacy-badger` rebuilds them from EFF's current data.
+
 ## 1.0.0 (2026-12-22)
 
 The first release under the name Lapwing. Lapwing is a rewrite of TrackMeNot 0.10.2 (2017), by Daniel C. Howe and Helen Nissenbaum, for today's browsers. It keeps TrackMeNot's idea, hiding your real searches among decoys, and its license, the GNU GPL, version 2. The code is new.

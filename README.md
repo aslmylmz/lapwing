@@ -40,7 +40,7 @@ The screenshots use test data from the offline mock server that the end-to-end t
 | Browser settings | No | Turns off the browser's own ad and tracking switches (Chromium) |
 | Local AI | No | Optional rewording by a model on your own computer, loopback only |
 | Dashboard | A query log | Counts, topic diversity, blocked requests per page, a log that explains every early stop |
-| Tests | None | 193 unit tests and offline end-to-end runs in Chrome and Firefox |
+| Tests | None | 195 unit tests and offline end-to-end runs in Chrome and Firefox |
 
 ## What it does
 
@@ -64,7 +64,7 @@ Guard protects the browsing you do yourself.
 - **Tracker blocking** in five categories: ads, analytics, social, session replay and fingerprinting. Google Analytics and Tag Manager get a harmless stand-in, so pages that wait for them keep working.
 - **Cookie banners refused.** Guard knows 38 consent platforms and reads banners in 14 languages. It refuses as much as each banner allows and never clicks Accept. A banner that offers no way to refuse is hidden, and hiding is not consent: the site gets no answer.
 - **Wipe tracking cookies.** One button removes what earlier "Accept all" clicks left behind, on every site. Sign-in cookies stay. It can also run every day, week or month.
-- **Your own lists** of domains to block, or to load without cookies.
+- **Your own lists** of domains to block, or to load without cookies. Privacy Badger's lists are ready to load from [extras/privacy-badger/](extras/privacy-badger/README.md).
 - **More:** Global Privacy Control on every request, tracking parameters removed from the pages you open, click-tracking redirects skipped, and, in Firefox, trackers disguised as a site's own subdomains blocked.
 - **A per-site switch** for any site that breaks.
 
@@ -121,12 +121,13 @@ Honest limits are part of a privacy tool.
 ## Development
 
 ```sh
-npm test             # 193 unit tests (node:test, no dependencies)
+npm test             # 195 unit tests (node:test, no dependencies)
 npm run check        # the rules are up to date, then the unit tests
 npm run rules        # regenerate rules/*.json from data/trackers.js
 npm run build        # dist/chrome, dist/firefox and two reproducible zips
 npm run e2e          # end-to-end run in headless Chrome, about 10 minutes
 npm run e2e:firefox  # end-to-end run in headless Firefox
+npm run lists:privacy-badger  # rebuild extras/privacy-badger/ from EFF's current data
 ```
 
 The end-to-end runs never reach a real site: a local mock server stands in for search engines, sites, trackers and cookie banners. Run them one at a time. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to contribute and the rules every change must keep. [How Lapwing works](docs/how-it-works.md) maps the code and lists what the end-to-end runs check.
@@ -138,6 +139,8 @@ The end-to-end runs never reach a real site: a local mock server stands in for s
 Lapwing is made by Ahmet Selim Yılmaz. It is a rewrite that keeps TrackMeNot's idea. It is not affiliated with or endorsed by the original authors.
 
 Licensed under the GNU General Public License, version 2 only (see [LICENSE](LICENSE)).
+
+The optional lists in [extras/privacy-badger/](extras/privacy-badger/README.md) come from [Privacy Badger](https://privacybadger.org), by the Electronic Frontier Foundation, under the GNU GPL, version 3 or later. They are kept apart from the extension, which never loads them by itself.
 
 `extension/data/cname-trackers.js` is generated from AdGuard's [CNAME-cloaked trackers list](https://github.com/AdguardTeam/cname-trackers), copyright 2021 Adguard Software Ltd, under the MIT License; the file carries the full notice.
 

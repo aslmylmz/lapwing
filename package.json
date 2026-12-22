@@ -20,6 +20,7 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "rules": "node tools/gen-rules.mjs",
+    "lists:privacy-badger": "node tools/privacy-badger-lists.mjs",
     "icons": "node brand/render.mjs --icons",
     "build": "node tools/build.mjs",
     "e2e": "node tools/e2e/run.mjs",

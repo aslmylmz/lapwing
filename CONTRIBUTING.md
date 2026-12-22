@@ -74,7 +74,8 @@ These were deliberate choices. A pull request that breaks one will not be merged
 
 - **Names in the code.** Guard was once called Shield, and Lapwing grew out of TrackMeNot. Inside the code, settings keys, file names and ids still use the old names: `shield`, `__tmn…`, `tmn-…` and the `[TMN]` log prefix. Keep them. Renaming a settings key would wipe every user's settings.
 - **No new dependencies** in the extension or its tools. The `brand/` folder is the one exception: its preview uses three.js.
-- **Tracker lists.** Lapwing ships its own lists, plus AdGuard's list of disguised trackers (MIT). Don't add EasyList, EasyPrivacy, Disconnect, DuckDuckGo's Tracker Radar, Ghostery's TrackerDB, Peter Lowe's list or Privacy Badger's: their licenses don't allow it here, or say nothing.
+- **Tracker lists.** Lapwing ships its own lists, plus AdGuard's list of disguised trackers (MIT). Don't build EasyList, EasyPrivacy, Disconnect, DuckDuckGo's Tracker Radar, Ghostery's TrackerDB, Peter Lowe's list or Privacy Badger's into the extension: their licenses don't allow it here, or say nothing.
+- **Privacy Badger's lists** sit apart, in `extras/privacy-badger/`, under their own license (GNU GPL, version 3 or later). They are optional: keep them out of `extension/`, and never load them by default. To rebuild them from EFF's current data, run `npm run lists:privacy-badger` and review the diff.
 - **Refreshing AdGuard's list.** The extension never downloads anything, so the list is imported by hand:
 
   ```sh
