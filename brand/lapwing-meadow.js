@@ -491,7 +491,7 @@ const DEFAULTS = {
   pose: 'decoy', // the pose for a still frame, or before anyone moves the pointer
   pixelRatio: null, // null: chosen for the screen (see above); a number: exactly that many pixels per CSS pixel
   interactive: true,
-  landscape: false, // the project demo supplies its own illustrated ground
+  landscape: false, // the project demo supplies the ground and drives every pose
   reducedMotion: null, // null: follow prefers-reduced-motion
   // Where things stand on screen, as fractions of the canvas, by aspect ratio:
   // nest and bird across (from the left), the ground line down (from the top),
@@ -866,6 +866,7 @@ export function mountMeadow(canvas, options = {}) {
     camera.lookAt(0, lookY, 0);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
+    stage.width = 2 * halfW;
     const offset = state.x - stage.homeX;
     stage.nestX = (L.nest * 2 - 1) * halfW;
     stage.homeX = (L.bird * 2 - 1) * halfW;
@@ -892,7 +893,9 @@ export function mountMeadow(canvas, options = {}) {
     const outlinePx = Math.min(4.2, Math.max(1.6, viewH * L.size * 0.012));
     outlineUniform.value = (outlinePx * 2 * Math.tan(fov / 2)) / viewH;
     lightView.copy(light).transformDirection(camera.matrixWorldInverse);
-    if (!state.placed) {
+    if (sessionFrame) {
+      placeSessionBird(sessionFrame);
+    } else if (!state.placed) {
       state.x = stage.homeX;
       state.placed = true;
     } else {
@@ -929,6 +932,20 @@ export function mountMeadow(canvas, options = {}) {
   const scratchB = new Vector3();
   const ndc = new Vector2();
   let clock = 0;
+
+  // The interactive poster above and the simulation have separate inputs.
+  // A session pose is a pure sample, independent of pointer and frame history.
+  let sessionFrame = opts.sessionFrame;
+  const placeSessionBird = ({ x, distance, stride, active }) => {
+    state.x = (x - 0.5) * stage.width;
+    state.mode = active ? 'decoy' : 'guard';
+    state.speed = 1.5 * stride;
+    state.stride = distance * 2 * Math.PI;
+    state.display = active ? 1 - 0.52 * stride : 0;
+    state.lean = stride * Math.sin(state.stride);
+    state.look.set(stage.nestX, 1.5 + 0.3 * stride, 6);
+    time = 1.44 + distance / 0.75;
+  };
 
   let approachUntil = -1;
   let leadUntil = -1;
@@ -1120,7 +1137,7 @@ export function mountMeadow(canvas, options = {}) {
     }
   };
   const update = () => {
-    const should = !disposed && !still && !lost && onScreen && !document.hidden && clock < awakeUntil;
+    const should = !opts.landscape && !disposed && !still && !lost && onScreen && !document.hidden && clock < awakeUntil;
     if (should === running) return;
     running = should;
     last = 0;
@@ -1150,7 +1167,6 @@ export function mountMeadow(canvas, options = {}) {
     if (!raycaster.ray.intersectPlane(stagePlane, hit)) return;
     const near = Math.hypot(hit.x - stage.nestX, hit.y - 0.3) < 1.35;
     if (near && clock >= leadUntil) distract(true);
-    else if (event.type === 'pointerdown' && !near) distract();
     pointer.active = true;
     pointer.everActive = true;
     pointer.x = hit.x;
@@ -1163,7 +1179,7 @@ export function mountMeadow(canvas, options = {}) {
     pointer.left = clock;
     wake(opts.landscape ? 2 : 6 + Math.abs(state.x - stage.nestX) / 3.5);
   };
-  if (opts.interactive && !still) {
+  if (opts.interactive && !still && !opts.landscape) {
     target.addEventListener('pointermove', onPointer, { passive: true });
     target.addEventListener('pointerdown', onPointer, { passive: true });
     target.addEventListener('pointerleave', onLeave, { passive: true });
@@ -1212,23 +1228,19 @@ export function mountMeadow(canvas, options = {}) {
   state.target = state.mode === 'sleep' ? stage.nestX + 0.05 : stage.homeX;
   if (state.mode === 'sleep') state.x = stage.nestX + 0.05;
   state.lookAt.set(state.x - 3, 1.7, 7);
-  state.look.copy(state.lookAt);
+  if (!sessionFrame) state.look.copy(state.lookAt);
   pose(time);
   draw();
   update();
 
   return {
     ok: true,
-    distract,
-    setPose(next) {
-      if (still || disposed) return;
-      opts.pose = next;
-      approachUntil = leadUntil = -1;
-      wake(2);
-    },
-    pause() {
-      awakeUntil = clock;
-      update();
+    showSession(frame) {
+      if (!opts.landscape || disposed) return;
+      sessionFrame = frame;
+      placeSessionBird(frame);
+      pose(time);
+      draw();
     },
     renderAt(t) {
       time = t;

@@ -48,16 +48,22 @@ em {color:var(--green); letter-spacing:-.047em}
 .picker svg {position:absolute; left:15px; pointer-events:none; width:17px}
 .picker svg:last-child {left:auto;right:14px;width:16px}
 select {appearance:none; border-radius:inherit; text-overflow:ellipsis; height:44px; width:100%; padding:0 38px}
-.scene {position:absolute; right:-4.5%; bottom:0; width:58%; height:100%; touch-action:pan-y}
+.scene {position:absolute; right:-4.5%; bottom:0; width:58%; height:100%; --bird-x:70%}
 .scene canvas {position:absolute; width:100%; height:66%; bottom:6%; left:0}
 .scene .trail {position:absolute; width:100%; height:100%; stroke:#375f49; stroke-width:1.9; stroke-dasharray:5 7; opacity:.94}
 .fallback img,.nest {position:absolute; height:auto}
-.fallback img {width:35%; left:49%; bottom:15%}
+.fallback img {width:35%; left:calc(var(--bird-x) - 17.5%); bottom:15%}
 .nest {width:21%; left:8%; bottom:15%; stroke:none}
 .tag {position:absolute;display:flex; align-items:center; justify-content:center; gap:8px; font-weight:600; font-size:14px; line-height:1.35; padding:11px 16px; border-radius:18px; box-shadow:0 3px 0 #25362625; text-align:left; transform:translateX(-50%); max-width:46%; width:max-content}
 .tag:after {position:absolute; content:""; width:14px; height:14px; background:inherit; transform:rotate(45deg); left:calc(50% - 7px); bottom:-6px; box-shadow:2px 2px 0 #25362624}
 .original {background:var(--white); color:var(--green); left:18.5%; bottom:39%;max-width:38%}
-.added {background:#ffd36b; left:67%; bottom:67%}
+.added {background:#ffd36b; left:var(--bird-x); bottom:67%}
+.tag small {display:block; font:600 10px/1.5 ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; color:#65440e}
+.tag small:empty {display:none}
+.scene .trail {clip-path:inset(0 calc(100% - var(--bird-x)) 0 0)}
+.scene[data-guard] .trail {visibility:hidden}
+.picker:has(select:disabled) {opacity:.62; background:var(--paper)}
+select:disabled,.switch:has(input:disabled),.switch input:disabled {cursor:default}
 .scene[data-quiet] .added,.scene[data-quiet] .trail {visibility:hidden}
 .content {padding-top:38px}
 .columns {display:grid; grid-template-columns:56% 44%; margin-bottom:35px}
@@ -110,6 +116,9 @@ td,th {border-bottom:1px solid var(--line);padding:7px 0}
 footer {padding:24px 0 30px; border-top:1px solid var(--line); gap:14px; flex-wrap:wrap}
 #player {gap:18px; flex-wrap:wrap; margin:-16px 0 24px; padding:10px 16px; background:#edf2e6; border-radius:14px; font-size:14px; font-weight:600}
 #seek {flex:1; min-width:80px}
+#seek,.switch {min-height:36px}
+#take {min-height:40px}
+#logStatus:empty {display:none}
 #tab {width:100%; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:18px; padding:10px 15px; border-radius:10px; background:var(--white); font-weight:400}
 #query {display:flex;gap:10px;align-items:center;min-height:38px;border:1px solid var(--line);border-radius:20px;padding:5px 14px}
 #results {display:grid;gap:4px;color:var(--green)}

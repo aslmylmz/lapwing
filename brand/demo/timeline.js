@@ -60,3 +60,23 @@ export function mix(count) {
   const total = yours.length + count;
   return { total, percent: Math.round(yours.length * 100 / total) };
 }
+
+// The query clock is the only clock for the illustration. Each submission
+// covers one equal stretch of ground. Opening a result never adds a step.
+export const playbackRate = 6;
+export function birdAt(plan, position, count, active = true) {
+  const total = plan.searches.length;
+  let progress = count / total;
+  let stride = 0;
+  if (count && active) {
+    const start = plan.searches[count - 1].time;
+    const end = plan.searches[count]?.time ?? plan.duration;
+    const duration = Math.min(850 * playbackRate, end - start);
+    const u = Math.max(0, Math.min(1, (position - start) / duration));
+    // Smoothstep's derivative gives a planted start and stop. A full stride
+    // ends with both feet at rest, including when seeking directly to a hold.
+    progress = (count - 1 + u * u * (3 - 2 * u)) / total;
+    stride = 4 * u * (1 - u);
+  }
+  return { x: 0.44 + 0.26 * progress, distance: progress * total, stride, active };
+}

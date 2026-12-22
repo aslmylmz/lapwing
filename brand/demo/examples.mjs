@@ -29,7 +29,7 @@ export const sessions = Object.entries(seeds).map(([id, seed]) => {
   return { id, name: persona.name, steps };
 });
 
-const describe = entries => entries.map(({ name, what, cost, optional }) => ({ name, what, cost, optional }));
+const describe = entries => entries.map(({ id, name, what, cost, optional }) => ({ id, name, what, cost, optional }));
 export const controls = {
   account: describe(ACCOUNT_SETTINGS), signedOut: describe(SIGNED_OUT_SETTINGS), browser: describe(BROWSER_SETTINGS),
 };

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { sessions, controls, intensities } from './examples.mjs';
 import { BUILTIN_PERSONAS } from '../../extension/lib/personas.js';
-import { timeline, mix } from './timeline.js';
+import { timeline, mix, birdAt } from './timeline.js';
 
 test('the site covers the whole built-in catalog and settings scopes', () => {
   assert.deepEqual(sessions.map(s => s.id).sort(), BUILTIN_PERSONAS.map(p => p.id).sort());
@@ -17,6 +17,25 @@ test('the mix counts submitted searches only', () => {
   assert.deepEqual(mix(5), { total: 8, percent: 38 });
 });
 for (const { name, steps } of sessions) {
+  test(name + ' has one forward step per submission and reproducible holds', () => {
+    const plan = timeline(steps);
+    const sample = t => birdAt(plan, t, plan.searches.filter(q => q.time <= t).length);
+    let last = sample(0);
+    for (const [i, query] of plan.searches.entries()) {
+      const next = plan.searches[i + 1]?.time ?? plan.duration;
+      assert.deepEqual(sample(query.time), last);
+      const halfway = sample(query.time + 1000);
+      assert.ok(halfway.stride > 0 && halfway.x > last.x);
+      const hold = sample(next - 1);
+      assert.equal(hold.stride, 0);
+      assert.ok(Math.abs(hold.distance - (i + 1)) < 1e-8);
+      assert.ok(halfway.x < hold.x);
+      assert.deepEqual(sample(query.time + 1000), halfway);
+      last = hold;
+    }
+    assert.deepEqual(sample(plan.duration), last);
+    assert.ok(Math.abs(last.x - .70) < 1e-8);
+  });
   test(name + ' typing, click, scroll and cleanup reconcile', () => {
     const { searches, events, duration } = timeline(steps);
     assert.ok(steps.length >= 3 && steps.length <= 5);

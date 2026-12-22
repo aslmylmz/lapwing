@@ -46,7 +46,7 @@
         <div class="intro">
           <div class="eyebrow"><i></i> Interactive demo</div>
           <h1 id="headline">Hide your searches<br><em>in plain sight.</em></h1>
-          <p id="intro">Lapwing mixes your real searches with believable decoy sessions, making your interests harder to pick out.</p>
+          <p id="intro">Lapwing mixes your searches with believable decoys. Each new decoy moves the bird one step farther from its nest.</p>
           <div class="actions">
             <button class="primary" id="action"><svg><use href="#play"/></svg><span>Play simulation</span></button>
             <label class="picker" id="choice">
@@ -70,7 +70,7 @@
           </div>
           <canvas></canvas>
           <div class="tag original"><svg><use href="#search"/></svg><span>kyoto train pass</span></div>
-          <div class="tag added"><svg><use href="#feather"/></svg><span>best espresso beans</span></div>
+          <div class="tag added"><svg><use href="#feather"/></svg><div><small id="stepCount"></small><span>best espresso beans</span></div></div>
         </div>
       </div>
     </section>
@@ -122,7 +122,7 @@
         </div>
         <details>
           <summary>Why the bird drops a wing</summary>
-          <p>A lapwing draws attention away from its eggs by pretending to have a broken wing. With animation enabled, move near the nest or tap it to see the act. In your browser, a decoy gives the search engine another interest to follow.</p>
+          <p>A lapwing draws attention away from its eggs by pretending to have a broken wing. Press Play simulation to watch it move away as searches arrive. Each submitted decoy adds a row and advances the bird. Opening and reading a result adds no new search.</p>
           <p>Decoys start only when you opt in. This sped-up example uses Lapwing’s actual query planner and invented searches about Kyoto. The labels are here to explain the mix. A search engine doesn’t receive them. The percentage measures a share of queries, never a probability of staying private.</p>
         </details>
         <details>
@@ -183,6 +183,7 @@
       <section id="activity" hidden>
         <div class="columns">
           <div><div class="heading"><h2><svg><use href="#pulse"/></svg>Session log</h2><button id="clear" class="outline">Clear log</button></div>
+            <p id="logStatus" role="status" class="muted"></p>
             <ol id="log" class="rows"></ol>
           </div>
           <div><div class="heading"><h2>Sample totals</h2></div><ul id="metrics" class="rows"></ul></div>

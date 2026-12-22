@@ -1,5 +1,5 @@
 // GPL-2.0-only. EXAMPLES is substituted by build-demo.mjs, with data only.
-import { timeline, mix, yours } from './timeline.js';
+import { birdAt, timeline, mix, yours, playbackRate } from './timeline.js';
 
 const { sessions, intensities, controls } = EXAMPLES;
 const $ = selector => document.querySelector(selector);
@@ -26,18 +26,23 @@ let session = sessions[0];
 let plan = timeline(session.steps);
 let mode = 'preview';
 let position = plan.duration;
-let playing = false, visible = false, last = 0, timer;
-const rate = 6;
+let visible = false, last = 0, timer;
+let recorded = null;
+const bookmarks = new Map();
 const select = $('#select');
 const include = $('#include');
 const seek = $('#seek');
 const eventAt = () => plan.events.findLast(e => e.time <= position);
 const log = [];
+let clearedLog = [];
 function record(label) {
   const { count, clicks } = eventAt();
   const topics = session.steps.slice(0, count).map(step => session.id + '/' + step.topicId);
-  log.unshift({ name: session.name, count, clicks, topics, label });
+  const entry = { name: session.name, count, clicks, topics, label };
+  log.unshift(entry);
   if (log.length > 12) log.pop();
+  clearedLog = [];
+  return entry;
 }
 record('Example');
 
@@ -69,7 +74,7 @@ for (const { label, maxPerHour, maxPerDay } of intensities) {
 }
 
 function navigate(next) {
-  if (playing) pause();
+  pause();
   const [title, italic, description, name, options] = pages[next];
   view = next;
   for (const page of Object.keys(pages)) {
@@ -78,6 +83,7 @@ function navigate(next) {
   }
   $('#headline').innerHTML = title + '<br><em>' + italic + '</em>';
   text('#intro', description);
+  select.disabled = false;
   $('#choice').hidden = !options.length;
   select.setAttribute('aria-label', name);
   select.replaceChildren(...options.map(([id, label]) => new Option(label, id)));
@@ -92,24 +98,37 @@ function refresh() {
   if (view === 'guard') renderGuard();
   if (view === 'controls') renderControls();
   if (view === 'activity') renderActivity();
-  meadow?.setPose(view === 'decoys' && include.checked ? 'decoy' : 'guard');
+  if (view !== 'decoys') renderBird();
 }
-document.querySelectorAll('nav button').forEach(button => button.addEventListener('click', () => navigate(button.dataset.view)));
+document.querySelectorAll('nav button').forEach(button => button.addEventListener('click', () => {
+  if (view !== button.dataset.view) navigate(button.dataset.view);
+}));
 select.addEventListener('change', () => {
+  if (select.disabled) return;
   if (view === 'decoys') {
+    const next = sessions.find(s => s.id === select.value);
+    if (!next || next === session) return;
     pause();
-    session = sessions.find(s => s.id === select.value);
+    bookmarks.set(session.id, { mode, position, recorded });
+    session = next;
     plan = timeline(session.steps);
-    position = plan.duration;
-    mode = 'preview';
-    include.checked = true;
+    const saved = bookmarks.get(session.id);
+    mode = saved?.mode ?? 'preview';
+    position = saved?.position ?? plan.duration;
+    recorded = saved?.recorded ?? null;
   }
   if (view === 'guard') banner = select.value;
   if (view === 'controls') scope = select.value;
   refresh();
 });
 $('#action').addEventListener('click', () => {
-  if (view === 'decoys') return playing ? pause() : play();
+  if (view === 'decoys') {
+    if (!include.checked) {
+      include.checked = true;
+      return refresh();
+    }
+    return mode === 'running' ? pause() : play();
+  }
   if (view === 'activity') return navigate('decoys');
   if (view === 'guard') enabled = !enabled;
   if (view === 'controls') applyChanges();
@@ -121,50 +140,64 @@ $('#action').addEventListener('click', () => {
 function schedule() {
   clearTimeout(timer);
   last = performance.now();
-  if (playing && inView.size && !document.hidden) timer = setTimeout(tick, 65);
+  if (mode === 'running' && inView.size && !document.hidden) {
+    timer = setTimeout(tick, visible && meadow && birdFrame.stride > 0 ? 34 : 65);
+  }
 }
 function tick() {
-  position = Math.min(plan.duration, position + Math.min(200, performance.now() - last) * rate);
+  if (mode !== 'running' || document.hidden || !inView.size) return;
+  position = Math.min(plan.duration, position + Math.min(160, performance.now() - last) * playbackRate);
   if (position === plan.duration) {
-    playing = false;
     mode = 'done';
-    record('Completed');
+    recorded ??= record('Completed');
   }
   renderDecoys();
   schedule();
 }
 function play() {
-  if (mode !== 'paused' || position === plan.duration) position = 0;
-  include.checked = true;
+  if (mode !== 'paused' || position === plan.duration) {
+    position = 0;
+    recorded = null;
+  }
   mode = 'running';
-  playing = true;
   refresh();
   schedule();
 }
 function pause() {
-  if (!playing) return;
-  playing = false;
+  if (mode !== 'running') return;
   mode = 'paused';
   schedule();
   renderDecoys();
-  meadow?.pause();
 }
 include.addEventListener('change', () => {
   pause();
   refresh();
 });
 seek.addEventListener('input', () => {
-  pause();
-  position = Number(seek.value) * plan.duration / 1000;
+  if (seek.hidden || !include.checked || view !== 'decoys') return;
+  // Capture the user's value before any repaint can put the old one back.
+  position = seek.valueAsNumber * plan.duration / 1000;
   mode = 'paused';
+  schedule();
   renderDecoys();
 });
 $('#take').addEventListener('click', () => {
-  pause();
-  mode = 'taken';
-  record('Tab taken over');
+  if ($('#take').hidden || !include.checked || view !== 'decoys') return;
+  if (mode === 'taken') {
+    // A takeover changes this rehearsal alone. Undo the matching entry,
+    // even if the visitor has explored a different persona since then.
+    for (const entries of [log, clearedLog]) {
+      const index = entries.indexOf(recorded);
+      if (index >= 0) entries.splice(index, 1);
+    }
+    recorded = null;
+    mode = 'paused';
+  } else {
+    pause();
+    mode = 'taken';
+    recorded = record('Tab taken over');
+  }
   renderDecoys();
-  meadow?.setPose('guard');
 });
 
 function renderTab(event) {
@@ -185,35 +218,54 @@ function renderTab(event) {
   }
 }
 
-let previousFeed = '', previousPhase = '', previousEvent, previousMode;
+let birdFrame;
+function renderBird() {
+  const decoys = view === 'decoys';
+  const active = decoys && include.checked && mode !== 'taken';
+  const count = decoys ? (include.checked ? eventAt().count : 0) : plan.searches.length;
+  const frame = birdAt(plan, position, count, active);
+  // A static illustration is also the fallback on devices without WebGL.
+  if (!meadow) {
+    frame.x = .70;
+    frame.stride = 0;
+  }
+  scene.toggleAttribute('data-guard', !decoys);
+  if (!decoys) text('#stepCount', '');
+  if (birdFrame?.x === frame.x && birdFrame.active === frame.active && birdFrame.stride === frame.stride) return;
+  birdFrame = frame;
+  scene.style.setProperty('--bird-x', (frame.x * 100).toFixed(3) + '%');
+  if (visible) meadow?.showSession(frame);
+}
+
+let previousFeed = '', previousEvent, previousMode;
 function renderDecoys() {
   const event = eventAt();
+  const playing = mode === 'running';
   const on = include.checked;
   const preview = mode === 'preview';
   const taken = mode === 'taken';
-  const completed = mode === 'done';
+  const completed = event.phase === 'done';
   const count = on ? event.count : 0;
-  const key = session.id + count + (event.phase === 'done' || taken);
-  const phase = mode + event.phase + count;
-  if (previousPhase !== phase) {
-    if (playing && (event.phase === 'scan' || event.phase === 'open')) meadow?.distract();
-    previousPhase = phase;
-  }
+  const key = session.id + count + (event.phase === 'done' || taken) + on;
+  renderBird();
   seek.value = String(Math.round(position * 1000 / plan.duration));
+  seek.setAttribute('aria-valuetext', `${Math.round(seek.value / 10)}% · ${event.label}`);
   if (playing && previousEvent === event && previousMode === mode) return;
   previousEvent = event;
   previousMode = mode;
-  const action = playing ? ['pause', 'Pause'] : mode === 'paused' && position < plan.duration
+  select.disabled = !on;
+  const action = !on ? ['feather', 'Show decoys'] : playing ? ['pause', 'Pause'] : mode === 'paused' && position < plan.duration
     ? ['play', 'Resume'] : preview ? ['play', 'Play simulation'] : ['again', 'Replay'];
   setAction(...action);
   $('#player').hidden = preview || !on;
-  $('#take').hidden = taken || position === plan.duration;
+  $('#take').hidden = !taken && (recorded !== null || event.phase === 'cleanup' || event.phase === 'done');
+  text('#take', taken ? 'Undo takeover' : 'Take over tab');
   seek.hidden = taken;
   if (!$('#player').hidden) renderTab(event);
   const progress = taken ? 'You took over · tab unmuted, session stopped' :
-    (completed ? '' : rate + '× · ') + event.label;
+    (completed ? '' : playing ? playbackRate + '× · ' : 'Paused · ') + event.label;
   text('#stageName', progress);
-  seek.setAttribute('aria-valuetext', event.label);
+  text('#stepCount', preview ? 'Sample decoy' : `${count} of ${plan.searches.length} decoys`);
   let bubble = event.value;
   if (preview) bubble = session.steps[0].text;
   else if (taken) bubble = 'Tab is yours';
@@ -267,7 +319,7 @@ for (const [name, amount] of categories) {
   $('#categories').insertAdjacentHTML('beforeend', `<li>${name}<label class="switch">${amount}<input type="checkbox" checked aria-label="Block ${name}"><span></span></label></li>`);
 }
 $('#categories').addEventListener('change', renderGuard);
-$('#wipe').addEventListener('click', () => { wiped = true; renderGuard(); });
+$('#wipe').addEventListener('click', () => { wiped = !wiped; renderGuard(); });
 const row = (label, result) => `<li><span>${label}</span><b>${result}</b></li>`;
 function renderGuard() {
   let blocked = 0;
@@ -276,30 +328,45 @@ function renderGuard() {
     if (enabled && box.checked) blocked += categories[i][1];
   });
   setAction('shield', enabled ? 'Disable on site' : 'Enable on site');
-  text('#blocked', `${blocked} of 15 tracking requests blocked`);
+  select.disabled = !enabled;
+  const total = categories.reduce((sum, [, n]) => sum + n, 0);
+  text('#blocked', enabled ? `${blocked} of ${total} tracking requests blocked`
+    : 'Guard is off here. Enable it to change categories and banner handling.');
   tags('garden.example', blocked + ' blocked', 'shield');
   const result = { reject: 'Rejected', manage: 'Necessary only', wall: 'Hidden · no answer' };
   $('#siteResults').innerHTML = row('Cookie banner', enabled ? result[banner] : 'Awaiting a choice')
     + row('Global Privacy Control', 'Sec-GPC: 1') + row('Destination', enabled ? '/roses' : '/roses?utm_source=ad')
     + row('Tracking redirect', enabled ? 'Skipped' : 'Followed')
     + row('Listed video host', enabled ? 'Without cookies' : 'With cookies');
-  $('#wipe').disabled = wiped;
-  if (wiped) text('#wiped', 'Two tracking IDs removed. The sign-in cookie stays.');
+  text('#wipe', wiped ? 'Restore sample cookies' : 'Wipe tracking cookies');
+  text('#wiped', wiped ? 'Two tracking IDs removed. The sign-in cookie stays.'
+    : 'The sample starts with two tracking IDs and a sign-in cookie.');
 }
 
 // Every scope has independent sample state, including a setting that was already off.
 let scope = 'account';
-const initial = key => controls[key].map((_, i) => key === 'account' && i === 4 ? 'already off' : 'on');
+const initial = key => controls[key].map(s => s.id === 'timeline' ? 'already off' : 'on');
 const settings = Object.fromEntries(Object.keys(controls).map(key => [key, initial(key)]));
 const guided = new Set();
 const optional = new Set();
+const beforeReset = new Map();
 $('#resetControls').addEventListener('click', () => {
-  settings[scope] = initial(scope);
-  guided.delete(scope);
-  optional.delete(scope);
+  const saved = beforeReset.get(scope);
+  if (saved) {
+    settings[scope] = saved.list;
+    if (saved.reviewing) guided.add(scope);
+    if (saved.extra) optional.add(scope);
+    beforeReset.delete(scope);
+  } else {
+    beforeReset.set(scope, { list: settings[scope], reviewing: guided.has(scope), extra: optional.has(scope) });
+    settings[scope] = initial(scope);
+    guided.delete(scope);
+    optional.delete(scope);
+  }
   renderControls();
 });
 function applyChanges() {
+  beforeReset.delete(scope);
   const list = settings[scope];
   if (list.includes('off')) {
     if (scope === 'browser') settings[scope] = initial(scope);
@@ -314,6 +381,9 @@ function renderControls() {
   const count = list.filter(s => s === 'off').length;
   if (!count) guided.delete(scope);
   const restoring = guided.has(scope);
+  const undo = beforeReset.has(scope);
+  $('#resetControls').disabled = !undo && !count && !optional.has(scope);
+  text('#resetControls', undo ? 'Undo reset' : 'Reset example');
   setAction(count ? 'again' : 'sliders', restoring ? 'Finish review' : count ? 'Put back' : 'Simulate turn off');
   text('#scope', select.selectedOptions[0].text + ' settings');
   text('#accountStatus', restoring ? 'Choose which settings to turn back on yourself. Finish review to leave the others off.'
@@ -329,22 +399,41 @@ function renderControls() {
       button.className = 'outline';
       button.textContent = 'Turn on';
       button.setAttribute('aria-label', 'Turn on ' + name);
-      button.onclick = () => { list[i] = 'on'; renderControls(); $('#action').focus({ preventScroll: true }); };
+      button.onclick = () => {
+        list[i] = 'on';
+        renderControls();
+        ($('#settings button') ?? $('#resetControls:not(:disabled)') ?? $('#action')).focus();
+      };
       el.lastElementChild.replaceWith(button);
     } else if (!count && extra) {
       el.lastElementChild.outerHTML = '<label class="switch">Include<input type="checkbox"><span></span></label>';
       const box = el.querySelector('input');
+      box.setAttribute('aria-label', 'Include ' + name);
       box.checked = optional.has(scope);
-      box.onchange = () => box.checked ? optional.add(scope) : optional.delete(scope);
+      box.onchange = () => {
+        beforeReset.delete(scope);
+        if (box.checked) optional.add(scope);
+        else optional.delete(scope);
+        text('#resetControls', 'Reset example');
+        $('#resetControls').disabled = !box.checked;
+      };
     }
     return el;
   }));
 }
-$('#clear').onclick = () => { log.length = 0; renderActivity(); };
+$('#clear').onclick = () => {
+  if (clearedLog.length) {
+    log.push(...clearedLog);
+    clearedLog = [];
+  } else clearedLog = log.splice(0);
+  renderActivity();
+};
 function renderActivity() {
   setAction('play', 'Try a session');
   tags('Local log', log.length + (log.length === 1 ? ' session' : ' sessions'), 'pulse');
-  $('#clear').disabled = !log.length;
+  $('#clear').disabled = !log.length && !clearedLog.length;
+  text('#clear', clearedLog.length ? 'Undo clear' : 'Clear log');
+  text('#logStatus', clearedLog.length ? 'Sample log cleared. Undo before recording another session.' : '');
   $('#log').innerHTML = log.map(s => row(s.name, s.label + ' · ' + s.count + ' queries')).join('') || '<li>No sample sessions yet.</li>';
   const sum = field => log.reduce((n, s) => n + s[field], 0);
   $('#metrics').innerHTML = row('Decoy searches', sum('count')) + row('Organic clicks', sum('clicks'))
@@ -360,6 +449,7 @@ function unload() {
   meadow = null;
   canvas.width = canvas.height = 1;
   $('.fallback').hidden = false;
+  renderBird();
 }
 async function loadBird() {
   if (!visible || document.hidden || loading || meadow || motion.matches || navigator.connection?.saveData) return;
@@ -368,11 +458,12 @@ async function loadBird() {
     const { mountMeadow } = await import('../lapwing-meadow.js');
     if (!visible || document.hidden || motion.matches) return;
     const mounted = mountMeadow(canvas, {
-      landscape: true, pointerTarget: scene, pose: view === 'decoys' && include.checked ? 'decoy' : 'guard',
+      landscape: true, sessionFrame: birdFrame,
       layout: aspect => ({ nest: .185, bird: .67, ground: .83, size: Math.min(.52, aspect * .28) }),
     });
     if (mounted.ok) {
       meadow = mounted;
+      renderBird();
       $('.fallback').hidden = true;
     }
   } catch { /* A failed graphics module leaves the illustrated fallback in place. */ }
@@ -380,14 +471,21 @@ async function loadBird() {
 }
 canvas.addEventListener('webglcontextlost', () => { $('.fallback').hidden = false; });
 canvas.addEventListener('webglcontextrestored', () => { $('.fallback').hidden = !!meadow; });
-motion.addEventListener('change', () => motion.matches ? unload() : loadBird());
+motion.addEventListener('change', () => {
+  if (motion.matches) unload();
+  else loadBird();
+  previousEvent = null;
+  if (view === 'decoys') renderDecoys();
+});
 const inView = new Set();
 const observer = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (entry.isIntersecting) inView.add(entry.target);
     else inView.delete(entry.target);
   }
+  const wasVisible = visible;
   visible = inView.has($('.hero'));
+  if (visible && !wasVisible) meadow?.showSession(birdFrame);
   schedule();
   loadBird();
 });
