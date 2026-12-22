@@ -1,20 +1,29 @@
-# The unit tests on every push and pull request. The end-to-end runs stay out of CI
-# for now: they take about 10 minutes and need Chrome and Firefox.
+# The unit tests on every push to main and every pull request. The end-to-end runs
+# stay out of CI for now: they take about 10 minutes and need Chrome and Firefox.
 name: test
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
   contents: read
 
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Pinned to exact commits. Dependabot keeps them current (.github/dependabot.yml).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 20
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
       - run: npm run check

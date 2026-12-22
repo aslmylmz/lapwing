@@ -1,0 +1,7 @@
+# Keeps the pinned GitHub Actions current. Monthly, so there are few pull requests.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

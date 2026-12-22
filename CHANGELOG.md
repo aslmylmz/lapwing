@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (not released yet)
+## 1.0.0 (2026-12-22)
 
 The first release under the name Lapwing. Lapwing is a rewrite of TrackMeNot 0.10.2 (2017), by Daniel C. Howe and Helen Nissenbaum, for today's browsers. It keeps TrackMeNot's idea, hiding your real searches among decoys, and its license, the GNU GPL, version 2. The code is new.
 
