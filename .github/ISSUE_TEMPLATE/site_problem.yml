@@ -1,0 +1,41 @@
+name: A site or a cookie banner
+description: A banner Lapwing didn't refuse, a site that broke, or a tracker it missed.
+labels: [sites]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste your real searches or your activity log unedited.** A page address is fine; remove anything personal in it first.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong
+      options:
+        - A cookie banner wasn't refused
+        - A cookie banner was hidden that shouldn't have been
+        - A site broke
+        - A tracker wasn't blocked
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: The page
+      placeholder: https://www.example.com/
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and its version, and Lapwing's version
+      placeholder: Chrome 131, Lapwing 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you saw
+      description: The banner's buttons, in the page's own words, help most. A screenshot helps too.
+    validations:
+      required: true

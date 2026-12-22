@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lapwing</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+<div class="viz-root" id="root" aria-busy="true">
+  <header class="top">
+    <img src="../icons/icon-32.png" width="20" height="20" alt="" id="logo">
+    <h1>Lapwing</h1>
+    <span class="pill" id="statusPill" role="status"><span class="dot" aria-hidden="true"></span><span id="statusText">Loading…</span></span>
+    <button class="icon-btn" id="openOptions" type="button" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M11.3 1.5l.4 2.2c.5.2 1 .5 1.4.8l2.1-.8 1.3 2.3-1.7 1.5c.1.5.1 1.1 0 1.6l1.7 1.5-1.3 2.3-2.1-.8c-.4.3-.9.6-1.4.8l-.4 2.2H8.7l-.4-2.2c-.5-.2-1-.5-1.4-.8l-2.1.8-1.3-2.3 1.7-1.5a4.6 4.6 0 0 1 0-1.6L3.5 6l1.3-2.3 2.1.8c.4-.3.9-.6 1.4-.8l.4-2.2h2.6zM10 7.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z"/></svg>
+    </button>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-decoys" aria-controls="panel-decoys" aria-selected="true">Decoys</button>
+    <button type="button" role="tab" id="tab-shield" aria-controls="panel-shield" aria-selected="false" tabindex="-1">Guard <span class="tab-count" id="shieldCount"></span></button>
+  </div>
+
+  <ul class="warnings" id="warnings" hidden></ul>
+
+  <section role="tabpanel" id="panel-decoys" aria-labelledby="tab-decoys">
+    <article class="card persona" aria-live="polite">
+      <div class="persona-head">
+        <span class="persona-icon" id="personaIcon" aria-hidden="true">•</span>
+        <div class="persona-text">
+          <div class="eyebrow" id="personaEyebrow">Persona</div>
+          <div class="persona-name" id="personaName">—</div>
+        </div>
+        <span class="engine-chip" id="engineChip" hidden></span>
+      </div>
+      <div class="session-state" id="sessionState">—</div>
+      <div class="steps" id="steps" aria-hidden="true" hidden></div>
+      <p class="query" id="currentQuery" hidden></p>
+      <p class="last" id="lastSession" hidden></p>
+    </article>
+
+    <div class="controls">
+      <button type="button" class="btn primary" id="toggleEnabled">Start decoys</button>
+      <button type="button" class="btn" id="runNow">Run a session now</button>
+    </div>
+    <p class="hint action-note" id="actionNote" role="status" hidden></p>
+    <p class="hint action-note" id="realInputNote" hidden>Your browser makes the decoys’ clicks and keys, and shows a bar about it while a session runs. <button type="button" class="link" id="realInputBack">Put back</button></p>
+
+    <div class="card intensity">
+      <div class="row-label">
+        <label for="intensity">Burst intensity</label>
+        <output id="intensityValue" for="intensity">Balanced</output>
+      </div>
+      <input type="range" id="intensity" min="0" max="2" step="1" value="1" aria-describedby="intensityHint">
+      <div class="ticks" aria-hidden="true"><span>Low</span><span>Balanced</span><span>Aggressive</span></div>
+      <p class="hint" id="intensityHint"></p>
+    </div>
+
+    <article class="card">
+      <h2 class="card-title">Obfuscation <span class="since" id="since"></span></h2>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-label">Decoy sessions</div><div class="kpi-value" id="kpiSessions">0</div></div>
+        <div class="kpi"><div class="kpi-label">Decoy queries</div><div class="kpi-value" id="kpiQueries">0</div></div>
+        <div class="kpi"><div class="kpi-label">Click-throughs</div><div class="kpi-value" id="kpiClicks">0</div></div>
+        <div class="kpi"><div class="kpi-label">History visits scrubbed</div><div class="kpi-value" id="kpiScrubbed">0</div></div>
+      </div>
+
+      <div class="meter-block" id="entropyBlock" tabindex="0">
+        <div class="meter-head">
+          <span class="meter-title">Topic diversity</span>
+          <span class="meter-figure"><strong id="entropyValue">—</strong> <span class="muted" id="entropyMax"></span></span>
+        </div>
+        <div class="meter" id="entropyMeter" role="meter" aria-labelledby="entropyLabel" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+          <div class="meter-fill" id="entropyFill"></div>
+        </div>
+        <span class="sr-only" id="entropyLabel">Topic diversity, Shannon entropy as a share of the maximum</span>
+        <p class="meter-note" id="entropyNote"></p>
+      </div>
+
+      <div class="meter-block" id="shareBlock" tabindex="0">
+        <div class="meter-head">
+          <span class="meter-title">Decoy share of searches</span>
+          <span class="meter-figure"><strong id="shareValue">—</strong></span>
+        </div>
+        <div class="meter" id="shareMeter" role="meter" aria-labelledby="shareLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="meter-fill" id="shareFill"></div>
+        </div>
+        <span class="sr-only" id="shareLabel">Decoy queries as a share of all recent searches</span>
+        <p class="meter-note" id="shareNote"></p>
+      </div>
+    </article>
+  </section>
+
+  <section role="tabpanel" id="panel-shield" aria-labelledby="tab-shield" hidden>
+    <article class="card" id="shieldCard">
+      <div class="eyebrow">This site</div>
+      <div class="site-name" id="siteHost">—</div>
+      <p class="notice" id="shieldNotice" hidden></p>
+      <div id="shieldBody">
+        <div class="hero-stat">
+          <span class="kpi-value big" id="blockedTotal">—</span>
+          <span class="kpi-label" id="blockedLabel">requests blocked on this page</span>
+        </div>
+        <table class="bars">
+          <caption class="sr-only">Requests blocked on this page, by category</caption>
+          <thead class="sr-only"><tr><th scope="col">Category</th><th scope="col">Requests blocked</th></tr></thead>
+          <tbody id="categoryRows"></tbody>
+        </table>
+        <ul class="facts" id="facts"></ul>
+        <div class="consent-action">
+          <button type="button" class="btn" id="rejectNow">Reject cookies on this page</button>
+          <p class="hint" id="rejectNote" role="status" hidden></p>
+        </div>
+      </div>
+      <div class="switch-row">
+        <span id="siteSwitchLabel">Protection on this site</span>
+        <button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="siteSwitchLabel" id="siteSwitch"><span class="knob"></span></button>
+      </div>
+      <p class="hint" id="reloadHint" hidden>Reload the page to apply the change. <button type="button" class="link" id="reloadTab">Reload now</button></p>
+    </article>
+    <article class="card" id="wipeCard">
+      <div class="eyebrow">Every site</div>
+      <button type="button" class="btn" id="wipeCookies">Wipe tracking cookies</button>
+      <p class="hint" id="wipeNote" role="status">Removes tracking IDs, tracker cookies and saved “Accept” choices on every site. Sign-ins stay.</p>
+      <button type="button" class="link" id="openGoogle">Turn off Google’s own tracking…</button>
+    </article>
+    <p class="footnote" id="consentTotal"></p>
+  </section>
+
+  <footer class="foot">
+    <button type="button" class="link" id="openLog">Activity log</button>
+    <span aria-hidden="true">·</span>
+    <button type="button" class="link" id="openSettings">All settings</button>
+  </footer>
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+</div>
+</body>
+</html>

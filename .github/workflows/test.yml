@@ -1,0 +1,20 @@
+# The unit tests on every push and pull request. The end-to-end runs stay out of CI
+# for now: they take about 10 minutes and need Chrome and Firefox.
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm run check

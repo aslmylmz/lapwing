@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "2o7.net",
+        "adjust.com",
+        "amplitude.com",
+        "analytics.google.com",
+        "api.segment.io",
+        "appsflyer.com",
+        "browser-intake-datadoghq.com",
+        "browser-intake-datadoghq.eu",
+        "cdn.segment.com",
+        "chartbeat.com",
+        "chartbeat.net",
+        "getclicky.com",
+        "google-analytics.com",
+        "googletagmanager.com",
+        "heapanalytics.com",
+        "hm.baidu.com",
+        "hs-analytics.net",
+        "hscollectedforms.net",
+        "imrworldwide.com",
+        "js-agent.newrelic.com",
+        "kissmetrics.com",
+        "kissmetrics.io",
+        "logx.optimizely.com",
+        "matomo.cloud",
+        "mc.yandex.com",
+        "mc.yandex.ru",
+        "mixpanel.com",
+        "mktoresp.com",
+        "munchkin.marketo.net",
+        "mxpnl.com",
+        "nr-data.net",
+        "omtrdc.net",
+        "parsely.com",
+        "pendo.io",
+        "pi.pardot.com",
+        "pixel.wp.com",
+        "plausible.io",
+        "posthog.com",
+        "quantcount.com",
+        "scorecardresearch.com",
+        "segment.io",
+        "simpleanalyticscdn.com",
+        "statcounter.com",
+        "stats.wp.com",
+        "tealiumiq.com",
+        "track.hubspot.com",
+        "usefathom.com",
+        "woopra.com"
+      ],
+      "domainType": "thirdParty"
+    }
+  }
+]

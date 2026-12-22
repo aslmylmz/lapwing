@@ -1,0 +1,119 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "33across.com",
+        "3lift.com",
+        "adform.net",
+        "adnxs.com",
+        "adroll.com",
+        "ads.yahoo.com",
+        "adsafeprotected.com",
+        "adservice.google.com",
+        "adsrvr.org",
+        "advertising.com",
+        "adzerk.net",
+        "agkn.com",
+        "amazon-adsystem.com",
+        "bat.bing.com",
+        "bidr.io",
+        "bidswitch.net",
+        "bluekai.com",
+        "casalemedia.com",
+        "contextweb.com",
+        "criteo.com",
+        "criteo.net",
+        "crwdcntrl.net",
+        "demdex.net",
+        "doubleclick.net",
+        "doubleverify.com",
+        "everesttech.net",
+        "exelator.com",
+        "eyeota.net",
+        "googleadservices.com",
+        "googlesyndication.com",
+        "googletagservices.com",
+        "gumgum.com",
+        "id5-sync.com",
+        "indexww.com",
+        "krxd.net",
+        "lijit.com",
+        "mathtag.com",
+        "media.net",
+        "mgid.com",
+        "moatads.com",
+        "openx.net",
+        "outbrain.com",
+        "pubmatic.com",
+        "quantserve.com",
+        "revcontent.com",
+        "rfihub.com",
+        "rlcdn.com",
+        "rubiconproject.com",
+        "serving-sys.com",
+        "sharethrough.com",
+        "simpli.fi",
+        "smartadserver.com",
+        "spotxchange.com",
+        "springserve.com",
+        "steelhousemedia.com",
+        "taboola.com",
+        "tapad.com",
+        "teads.tv",
+        "triplelift.com",
+        "yieldmo.com",
+        "zemanta.com"
+      ],
+      "domainType": "thirdParty"
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||adservice.google.",
+      "domainType": "thirdParty"
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||google.com/pagead/",
+      "domainType": "thirdParty"
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||google.com/ads/",
+      "domainType": "thirdParty"
+    }
+  },
+  {
+    "id": 5,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||google.com/ccm/collect",
+      "domainType": "thirdParty"
+    }
+  }
+]

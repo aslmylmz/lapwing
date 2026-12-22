@@ -1,0 +1,13 @@
+# Build output and packages
+dist/
+*.zip
+node_modules/
+_metadata/
+
+# Your own lists stay on your computer (see tools/e2e/run.mjs for LISTS_DIR)
+lists/
+
+# Review images from brand/render.mjs --review
+brand/review/
+
+.DS_Store

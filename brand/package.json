@@ -1,0 +1,20 @@
+{
+  "name": "lapwing-brand",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lapwing's brand scene (three.js) and the images rendered from it. Not part of the extension.",
+  "license": "GPL-2.0-only",
+  "type": "module",
+  "scripts": {
+    "serve": "node serve.mjs",
+    "render": "node render.mjs",
+    "build:demo": "node build-demo.mjs",
+    "test": "node --test demo/*.test.mjs",
+    "check:demo": "npm run build:demo && node check-demo.mjs",
+    "preview": "npm run build:demo && node serve.mjs --demo"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "three": "0.188.0"
+  }
+}

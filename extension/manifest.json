@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "Lapwing",
+  "short_name": "Lapwing",
+  "version": "1.0.0",
+  "description": "Hides your real searches among believable decoy research sessions, blocks trackers and refuses cookie banners. Built on TrackMeNot.",
+  "author": "Ahmet Selim Yılmaz; based on TrackMeNot by Daniel C. Howe and Helen Nissenbaum",
+  "minimum_chrome_version": "121",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Lapwing",
+    "default_icon": {
+      "16": "icons/icon-off-16.png",
+      "32": "icons/icon-off-32.png",
+      "48": "icons/icon-off-48.png",
+      "128": "icons/icon-off-128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "permissions": [
+    "alarms",
+    "storage",
+    "tabs",
+    "scripting",
+    "history",
+    "webNavigation",
+    "webRequest",
+    "idle",
+    "tabGroups",
+    "declarativeNetRequest",
+    "debugger",
+    "activeTab"
+  ],
+  "optional_permissions": ["cookies", "privacy"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "incognito": "not_allowed",
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "gpc", "enabled": true, "path": "rules/gpc.json" },
+      { "id": "params", "enabled": true, "path": "rules/params.json" },
+      { "id": "surrogates", "enabled": true, "path": "rules/surrogates.json" },
+      { "id": "ads", "enabled": true, "path": "rules/ads.json" },
+      { "id": "analytics", "enabled": true, "path": "rules/analytics.json" },
+      { "id": "social", "enabled": true, "path": "rules/social.json" },
+      { "id": "replay", "enabled": true, "path": "rules/replay.json" },
+      { "id": "fingerprinting", "enabled": true, "path": "rules/fingerprinting.json" }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["shims/ga.js", "pages/unwrap.html"],
+      "matches": ["http://*/*", "https://*/*"],
+      "use_dynamic_url": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

@@ -1,0 +1,61 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "addthis.com",
+        "addthisedge.com",
+        "ads-twitter.com",
+        "alb.reddit.com",
+        "analytics.tiktok.com",
+        "analytics.twitter.com",
+        "connect.facebook.net",
+        "ct.pinterest.com",
+        "px.ads.linkedin.com",
+        "q.quora.com",
+        "sc-static.net",
+        "sharethis.com",
+        "snap.licdn.com",
+        "tr.snapchat.com"
+      ],
+      "domainType": "thirdParty"
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||facebook.com/tr^",
+      "domainType": "thirdParty"
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||t.co/i/adsct",
+      "domainType": "thirdParty"
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||s.pinimg.com/ct/",
+      "domainType": "thirdParty"
+    }
+  }
+]

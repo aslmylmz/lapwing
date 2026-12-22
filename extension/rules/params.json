@@ -1,0 +1,1872 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^utm_source=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^utm_medium=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^utm_campaign=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^utm_term=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^utm_content=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^utm_id=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^fbclid=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^gclid=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^gclsrc=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^dclid=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^gbraid=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^wbraid=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^msclkid=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^mc_eid=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^mc_cid=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^igshid=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^yclid=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^_hsenc=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^_hsmi=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^mkt_tok=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 21,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^ttclid=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^twclid=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 23,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^li_fat_id=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 24,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^epik=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 25,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^rb_clickid=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 26,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^oly_anon_id=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 27,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^oly_enc_id=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 28,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^vero_id=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 29,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^wickedid=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 30,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^__s=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 31,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^s_cid=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 32,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^ef_id=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 33,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^irclickid=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 34,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "utm_id",
+              "fbclid",
+              "gclid",
+              "gclsrc",
+              "dclid",
+              "gbraid",
+              "wbraid",
+              "msclkid",
+              "mc_eid",
+              "mc_cid",
+              "igshid",
+              "yclid",
+              "_hsenc",
+              "_hsmi",
+              "mkt_tok",
+              "ttclid",
+              "twclid",
+              "li_fat_id",
+              "epik",
+              "rb_clickid",
+              "oly_anon_id",
+              "oly_enc_id",
+              "vero_id",
+              "wickedid",
+              "__s",
+              "s_cid",
+              "ef_id",
+              "irclickid",
+              "srsltid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "^srsltid=",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  }
+]

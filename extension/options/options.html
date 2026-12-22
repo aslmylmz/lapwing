@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lapwing settings</title>
+  <link rel="icon" href="../icons/icon-32.png">
+  <link rel="stylesheet" href="options.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+<div class="page">
+  <nav class="side" aria-label="Sections">
+    <div class="brand"><img src="../icons/icon-48.png" width="28" height="28" alt=""><span>Lapwing</span></div>
+    <a href="#welcome">Welcome</a>
+    <a href="#decoys">Decoys</a>
+    <a href="#personas">Personas</a>
+    <a href="#shield">Guard</a>
+    <a href="#google">Google</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#log">Activity log</a>
+    <a href="#about">About</a>
+  </nav>
+
+  <main>
+    <p class="toast" id="toast" role="status" hidden></p>
+
+    <section id="welcome" class="section">
+      <h1>Hide your searches in a crowd of your own making</h1>
+      <p class="lead">Lapwing runs short, believable research sessions for invented interests (an espresso hobbyist, an amateur botanist, a commercial real-estate analyst…) in a background tab, so what search engines and trackers learn about you is diluted with noise. Guard protects your own browsing: it blocks third-party trackers, rejects cookie banners and sends Global Privacy Control.</p>
+      <div class="facts-grid">
+        <div><h3>What runs</h3><p>Sessions of 3–5 related queries, typed into the search box, with scrolling, 1–2 clicks on organic results (never ads) and reading time. Timing follows your own activity: more while you are active, nothing while the screen is locked.</p></div>
+        <div><h3>What stays local</h3><p>All queries are generated on this device from templates. Nothing is sent to any server of ours or to any AI service. Your real searches are counted (time and engine only), never read or stored.</p></div>
+        <div><h3>What it costs you</h3><p>Decoy visits use your normal search-engine cookies (that is what pollutes your profile) and are scrubbed from your history afterwards. Search engines may occasionally show a CAPTCHA; decoys then back off.</p></div>
+      </div>
+      <div class="permission" id="permissionBox" hidden>
+        <p><strong>Website access needed.</strong> Firefox asks you to approve access to websites before decoys and Guard can work.</p>
+        <button type="button" class="btn primary" id="grantAccess">Grant website access</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="startDecoys">Start decoys</button>
+        <button type="button" class="btn" id="notNow">Keep decoys off for now</button>
+        <span class="muted" id="welcomeState"></span>
+      </div>
+    </section>
+
+    <section id="decoys" class="section">
+      <h2>Decoys</h2>
+      <div class="group">
+        <label class="switch-line"><input type="checkbox" data-setting="enabled"> <span>Run decoy sessions</span></label>
+      </div>
+
+      <fieldset class="group">
+        <legend>Burst intensity</legend>
+        <div class="radio-cards" id="intensityCards"></div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Search engines</legend>
+        <div class="checks" id="engineList"></div>
+        <details class="sub">
+          <summary>Add a search engine</summary>
+          <form id="engineForm" class="inline-form">
+            <label>Name <input name="name" required maxlength="40" placeholder="Startpage"></label>
+            <label class="grow">Results URL, with %s for the query <input name="urlTemplate" required maxlength="500" placeholder="https://www.startpage.com/do/search?q=%s"></label>
+            <button class="btn" type="submit">Add</button>
+          </form>
+          <p class="hint">Custom engines are searched by URL; results are found with generic heuristics.</p>
+        </details>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Behaviour</legend>
+        <label class="switch-line"><input type="checkbox" data-setting="clickThrough"> <span>Click through to 1–2 organic results per session and read them</span></label>
+        <div class="row">
+          <label>Reading time, shortest <input type="number" min="3" max="120" step="1" data-setting="dwell.min" data-type="number"> s</label>
+          <label>longest <input type="number" min="5" max="300" step="1" data-setting="dwell.max" data-type="number"> s</label>
+        </div>
+        <label class="switch-line"><input type="checkbox" data-setting="burstOnUserSearch"> <span>Run decoys sooner after your own searches (so they blend in)</span></label>
+        <label class="switch-line"><input type="checkbox" data-setting="respectIdle"> <span>Slow down when you are away, stop when the screen is locked</span></label>
+        <label class="switch-line"><input type="checkbox" data-setting="learnEngineParams"> <span>Match the engine domain and language you use (learned from your searches; the query itself is never kept)</span></label>
+      </fieldset>
+
+      <fieldset class="group" id="realInputGroup" hidden>
+        <legend>Genuine clicks and keys (optional)</legend>
+        <label class="switch-line"><input type="checkbox" data-setting="realInput"> <span>Have the browser make the decoys’ clicks, key presses and scrolling on search pages, so that a page that checks finds them genuine</span></label>
+        <p class="hint">The price is a bar in every window while a session runs, saying that Lapwing “started debugging this browser”. The browser’s debugging interface is the only way for an extension to make genuine clicks. Lapwing uses it for that alone, in the decoy tab, and reads nothing with it. On the sites decoys visit, and while you watch the decoy tab, it is not used.</p>
+        <p class="hint">“Put back” ends it at once, also in the middle of a session, which then carries on the usual way. Cancel on the bar does the same while a session runs. The bar stays for a few seconds after one; Cancel then only closes it.</p>
+        <div class="actions">
+          <button type="button" class="btn" id="realInputBack" hidden>Put back</button>
+          <span class="muted" id="realInputStatus" role="status"></span>
+        </div>
+      </fieldset>
+
+      <fieldset class="group" id="refinerGroup">
+        <legend>A language model on this computer (optional)</legend>
+        <label class="switch-line"><input type="checkbox" data-setting="refiner.enabled"> <span>Let a model running on this computer reword decoy queries, so they read less like templates</span></label>
+        <div class="inline-form">
+          <label>Server
+            <select data-setting="refiner.provider" id="refinerProvider">
+              <option value="ollama">Ollama</option>
+              <option value="openai">OpenAI-compatible (LM Studio, llama.cpp, Jan…)</option>
+            </select>
+          </label>
+          <label>Address <input type="text" data-setting="refiner.url" id="refinerUrl" spellcheck="false" autocomplete="off" placeholder="http://127.0.0.1:11434"></label>
+          <label>Model <input type="text" data-setting="refiner.model" id="refinerModel" spellcheck="false" autocomplete="off" placeholder="llama3.2:3b"></label>
+          <button type="button" class="btn" id="testRefiner">Try it</button>
+        </div>
+        <p class="hint" id="refinerResult" role="status"></p>
+        <p class="hint">Only addresses on this computer are accepted (localhost, 127.0.0.1); any other is replaced by the server’s usual local one. The model sees the decoy query, the persona and the topic, never your own searches. If it gives no usable answer within 8 seconds, the query is used as written. Ollama answers the extension once started with OLLAMA_ORIGINS=chrome-extension://*,moz-extension://*</p>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Where decoys run</legend>
+        <label class="radio-line"><input type="radio" name="surface" value="tab" data-setting="surface"> <span><strong>Background tab</strong> in a grey “decoy” tab group at the end of your current window. Open it to watch if you like; clicking, typing or scrolling in it makes it your tab and ends the session. Leave the group expanded: Chrome and Brave pause tabs in collapsed groups, so a session waits a minute for you to open it again, then stops.</span></label>
+        <label class="radio-line"><input type="radio" name="surface" value="window" data-setting="surface"> <span><strong>Minimised window</strong> of its own</span></label>
+        <div id="isolationGroup" hidden>
+          <p class="sub-legend">Firefox cookie isolation</p>
+          <label class="radio-line"><input type="radio" name="isolation" value="container" data-setting="isolation"> <span><strong>Separate container</strong> (“Lapwing decoys”): decoys never touch your logged-in sessions, but they also stop polluting the profile tied to your normal cookies.</span></label>
+          <label class="radio-line"><input type="radio" name="isolation" value="shared" data-setting="isolation"> <span><strong>Shared cookies</strong>: decoys look like you, which is what pollutes your profile. Signed-in engines will record them in your account history.</span></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section id="personas" class="section">
+      <h2>Personas</h2>
+      <p class="hint">Each persona is a graph of related topics. A session follows one persona from broad questions to comparisons to specific long-tail queries, sometimes pivoting to a neighbouring topic. Weight sets how often a persona is chosen.</p>
+      <div class="persona-list" id="personaList"></div>
+      <div class="preview" id="preview" hidden>
+        <div class="preview-head"><strong id="previewTitle"></strong><button type="button" class="link" id="previewAgain">Another sample</button></div>
+        <ol id="previewList"></ol>
+      </div>
+
+      <details class="sub" id="seedBox">
+        <summary>Create a persona from your own topic seeds</summary>
+        <form id="seedForm" class="stack-form">
+          <div class="row">
+            <label class="grow">Name <input name="name" required maxlength="60" placeholder="Urban beekeeper"></label>
+            <label>Icon <input name="icon" maxlength="4" value="✨" class="short"></label>
+          </div>
+          <label>Seed phrases, one per line (at least two)
+            <textarea name="seeds" rows="5" required placeholder="top bar hive&#10;varroa mite treatment&#10;langstroth hive kit"></textarea>
+          </label>
+          <label>Optional modifiers, one per line
+            <textarea name="facets" rows="3" placeholder="for beginners&#10;in a small garden"></textarea>
+          </label>
+          <div class="actions"><button type="submit" class="btn primary">Save persona</button><span class="muted" id="seedState"></span></div>
+        </form>
+      </details>
+      <div class="actions">
+        <label class="btn file-btn">Import persona (JSON)<input type="file" id="importFile" accept="application/json,.json"></label>
+        <span class="muted" id="importState"></span>
+      </div>
+    </section>
+
+    <section id="shield" class="section">
+      <h2>Guard</h2>
+      <div class="group">
+        <label class="switch-line"><input type="checkbox" data-setting="shield.enabled"> <span><strong>Protect my browsing</strong></span></label>
+      </div>
+      <fieldset class="group" id="shieldOptions">
+        <legend>Block third-party trackers</legend>
+        <label class="switch-line"><input type="checkbox" data-setting="shield.categories.ads"> <span>Advertising networks and retargeting</span></label>
+        <label class="switch-line"><input type="checkbox" data-setting="shield.categories.analytics"> <span>Analytics and audience measurement (Google Analytics gets a harmless stand-in)</span></label>
+        <label class="switch-line"><input type="checkbox" data-setting="shield.categories.social"> <span>Social-network pixels and share widgets</span></label>
+        <label class="switch-line"><input type="checkbox" data-setting="shield.categories.replay"> <span>Session recording (Hotjar, Clarity, FullStory…)</span></label>
+        <label class="switch-line"><input type="checkbox" data-setting="shield.categories.fingerprinting"> <span>Fingerprinting scripts (may affect some sign-in pages)</span></label>
+        <p class="sub-legend">Also</p>
+        <label class="switch-line"><input type="checkbox" data-setting="shield.consent"> <span>Reject cookie banners automatically (“Reject all” or “Only necessary”; never “Accept”)</span></label>
+        <label class="switch-line"><input type="checkbox" data-setting="shield.hideBanners"> <span>Hide cookie banners that offer no way to refuse. The site gets no answer: hiding is not consent.</span></label>
+        <div id="shownSites" class="sub-list" hidden>
+          <p class="hint">Shown on these sites, as you chose with “Show it” in the toolbar popup:</p>
+          <ul class="chips" id="showBannersList"></ul>
+        </div>
+        <label class="switch-line"><input type="checkbox" data-setting="shield.gpc"> <span>Send Global Privacy Control (a legal opt-out of sale and sharing in several US states)</span></label>
+        <label class="switch-line"><input type="checkbox" data-setting="shield.stripParams"> <span>Remove tracking parameters (utm_*, gclid, fbclid…) from links you open</span></label>
+        <label class="switch-line"><input type="checkbox" data-setting="shield.unwrapLinks"> <span>Skip click-tracking redirects: links through Facebook, Google, Bing, Reddit, affiliate networks and others open their destination directly</span></label>
+        <label class="switch-line"><input type="checkbox" data-setting="shield.uncloak" id="uncloakSwitch"> <span>Block trackers disguised as the site’s own subdomains: when a subdomain such as metrics.shop.example leads to a known tracker, what the page loads from it is blocked</span></label>
+        <p class="hint sub-list" id="uncloakNote" hidden></p>
+        <label class="switch-line"><input type="checkbox" data-setting="shield.poisonDecoyTab"> <span>Let trackers see the decoy tab, so the noise reaches their profiles too</span></label>
+        <p class="hint sub-list" id="braveNote" hidden>You are using Brave. Its own Shields work in the decoy tab too, so the trackers on Brave’s lists, Meta’s among them, never load there. The noise mostly reaches the search engines.</p>
+      </fieldset>
+      <fieldset class="group" id="listsGroup">
+        <legend>Your lists</legend>
+        <label class="switch-line"><input type="checkbox" data-setting="shield.lists"> <span>Use your lists</span></label>
+        <p class="hint">Paste domains, one per line, or load a text file. Web addresses, hosts-file lines and “||domain^” entries work too; bullets and marks such as ✖ are ignored. Opening a listed site yourself still works: only what other sites load from it is affected. One owner’s sites leave each other alone, so linkedin.com still loads licdn.com.</p>
+        <div class="list-pair">
+          <div class="list-field">
+            <label for="listBlock" class="list-head"><strong>Block</strong> <span class="muted" id="blockCount"></span></label>
+            <p class="hint" id="listBlockHint">Requests from other sites to these domains, and their subdomains, are blocked.</p>
+            <textarea id="listBlock" rows="9" spellcheck="false" autocomplete="off" wrap="off" placeholder="tracker.example" aria-describedby="listBlockHint"></textarea>
+          </div>
+          <div class="list-field">
+            <label for="listCookies" class="list-head"><strong>Strip cookies</strong> <span class="muted" id="cookieCount"></span></label>
+            <p class="hint" id="listCookiesHint">These still load on other sites, but without cookies either way. A host here inside a blocked domain (accounts.google.com in google.com) loads this way instead of being blocked.</p>
+            <textarea id="listCookies" rows="9" spellcheck="false" autocomplete="off" wrap="off" placeholder="widgets.example" aria-describedby="listCookiesHint"></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="saveLists">Save lists</button>
+          <button type="button" class="btn" id="loadBlockFile">Load block list from a file…</button>
+          <button type="button" class="btn" id="loadCookieFile">Load cookie list from a file…</button>
+          <input type="file" id="listFile" accept=".txt,.list,.csv,.hosts,text/plain" hidden>
+        </div>
+        <p class="hint" id="listsStatus" role="status"></p>
+      </fieldset>
+      <fieldset class="group">
+        <legend>Sites where protection is off</legend>
+        <ul class="chips" id="allowlist"></ul>
+        <form id="allowForm" class="inline-form">
+          <label class="grow">Website <input name="host" placeholder="example.com" maxlength="253"></label>
+          <button class="btn" type="submit">Turn protection off here</button>
+        </form>
+        <p class="hint" id="shieldStats"></p>
+      </fieldset>
+      <fieldset class="group">
+        <legend>Clean up</legend>
+        <p class="hint">“Wipe tracking cookies” removes, on every site: tracking IDs (Google Analytics, Meta pixel, Hotjar…), every cookie of known tracking domains, and saved cookie choices, so sites ask again and Guard refuses. Choices and IDs that sites keep in their own storage go the next time you open each site. Sign-in cookies, opt-out records and the cookies of tracking companies whose own site you use (a dashboard you log into) are left alone.</p>
+        <div class="inline-form">
+          <button class="btn" type="button" id="wipeCookies">Wipe tracking cookies</button>
+          <label>Wipe automatically
+            <select data-setting="shield.autoWipe" id="autoWipe">
+              <option value="off">Never</option>
+              <option value="daily">Every day</option>
+              <option value="weekly">Every week</option>
+              <option value="monthly">Every month</option>
+            </select>
+          </label>
+        </div>
+        <p class="hint" id="wipeStatus" role="status"></p>
+      </fieldset>
+    </section>
+
+    <section id="google" class="section">
+      <h2>Google’s own tracking</h2>
+      <p class="hint">Guard stops Google’s trackers on other websites. What you do on Google itself is recorded in your Google Account, mostly by settings that start out on. Google’s services work without them; each line says what changes.</p>
+      <fieldset class="group">
+        <legend>In your Google Account</legend>
+        <div class="setting-list" id="googleList"></div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="googleStart">Turn off the ticked ones</button>
+          <button type="button" class="btn" id="googleStop" hidden>Stop</button>
+          <button type="button" class="btn" id="googleBack" aria-describedby="googleBackAbout" hidden>Put back</button>
+        </div>
+        <p class="hint lines" id="googleStatus" role="status"></p>
+        <p class="hint">This opens Google’s own settings pages in a new tab, one after another, and presses “Turn off” on each while you watch. It gets past Google’s popups by itself, with the button that changes nothing: “Got it”, “No thanks”, “Cancel”. What is off already stays as it is, and nothing Google has saved is deleted, also when Google offers it. If a setting is still on after two tries, it asks you to turn that one off yourself. It works on the Google account you are signed in to in this browser (with several, the first one), and never on the page where you type your password.</p>
+        <p class="hint" id="googleBackAbout" hidden>“Put back” is for what Lapwing turned off. It opens those pages again and shows you each one. You press “Turn on” there yourself, as Google takes that as your agreement; or you leave it off. What a setting forgot when it went off, such as ad topics you had picked, does not come back.</p>
+      </fieldset>
+      <fieldset class="group" id="browserGroup">
+        <legend>In this browser</legend>
+        <div class="setting-list" id="browserList"></div>
+        <div class="actions">
+          <button type="button" class="btn" id="browserOff">Turn off the ticked ones</button>
+          <button type="button" class="btn" id="browserBack" hidden>Put back</button>
+        </div>
+        <p class="hint" id="browserStatus" role="status"></p>
+        <p class="hint" id="chromeNote" hidden>One more is in Chrome’s own settings, out of reach for extensions: “Make searches and browsing better”, which sends Google the addresses of the pages you visit. <button type="button" class="link" id="chromeSettings">Open Chrome’s settings</button></p>
+      </fieldset>
+      <fieldset class="group">
+        <legend>Left on, because something would stop working</legend>
+        <ul class="plain" id="leftAlone"></ul>
+      </fieldset>
+      <fieldset class="group">
+        <legend>What Google has saved already</legend>
+        <p class="hint">Turning a setting off stops new entries; the old ones stay until you delete them. Open <a id="myActivity" target="_blank" rel="noreferrer">My Activity</a> and choose Delete, then All time. With the history settings off, your decoy searches are not saved there either; they still mix into what Google logs.</p>
+      </fieldset>
+    </section>
+
+    <section id="privacy" class="section">
+      <h2>Privacy</h2>
+      <fieldset class="group">
+        <legend>Local data</legend>
+        <label class="switch-line"><input type="checkbox" data-setting="scrubHistory"> <span>Remove decoy visits from browser history (your own visits to the same pages are kept)</span></label>
+        <label class="switch-line"><input type="checkbox" data-setting="keepLog"> <span>Keep an activity log of decoy sessions on this device (last 200)</span></label>
+        <div class="actions"><button type="button" class="btn" id="clearData">Clear statistics and log</button><span class="muted" id="clearState"></span></div>
+      </fieldset>
+      <fieldset class="group">
+        <legend>Never search for</legend>
+        <p class="hint">One term per line. Whole words; end a term with * to match its beginning (diagnos* matches diagnosis). Personas avoid sensitive topics already; this is a second net.</p>
+        <textarea rows="6" data-list="queryBlocklist"></textarea>
+      </fieldset>
+      <fieldset class="group">
+        <legend>Never click through to</legend>
+        <p class="hint">Sites where a visit while signed in becomes visible activity (profile views, watch history) or shapes recommendations. One domain per line; subdomains included.</p>
+        <textarea rows="6" data-list="clickDenylist"></textarea>
+      </fieldset>
+    </section>
+
+    <section id="log" class="section">
+      <div class="section-head"><h2>Activity log</h2><button type="button" class="btn" id="clearLog">Clear log</button></div>
+      <p class="hint">Every decoy session run on this device, newest first. Kept only here.</p>
+      <div id="logList" class="log-list"></div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About</h2>
+      <p>Lapwing is made by Ahmet Selim Yılmaz. It is a Manifest V3 fork of <strong>TrackMeNot</strong> by Daniel C. Howe and Helen Nissenbaum (Chrome port by Vincent Toubiana), released under the GNU General Public License, version 2. It is not affiliated with or endorsed by the original authors.</p>
+      <h3>Limits worth knowing</h3>
+      <ul class="plain">
+        <li>Obfuscation adds noise; it does not make you anonymous. Engines that see your account, IP address and browser can still tell a lot about you.</li>
+        <li>A page that looks can tell a decoy from a person. The browser marks clicks and key presses made by an extension (<code>isTrusted</code> is false); typed text and sent searches do count as genuine. A page can also see that it is in a background tab. “Genuine clicks and keys”, under Decoys, changes both on search pages (Chrome, Edge and Brave), for the price of a bar in every window.</li>
+        <li>Trackers served from a site’s own domain (CNAME cloaking, server-side tagging) are not blocked. Firefox is the exception: there, an alias that leads to a known tracker is.</li>
+        <li>A clicked result can, rarely, start a download. Chrome lists a closed decoy tab under “recently closed”.</li>
+        <li>Pausing decoys closes the decoy tab; decoys never run in private windows.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+</body>
+</html>

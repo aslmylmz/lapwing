@@ -1,0 +1,181 @@
+<!doctype html>
+<!-- Lapwing: licensed under the GNU GPL, version 2. See LICENSE. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lapwing</title>
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="logo/lapwing-icon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --serif: "Iowan Old Style", "Charter", "Source Serif 4", Georgia, "Times New Roman", serif;
+      --paper: #f7f0e3;
+      --ink: #1d1a27;
+      --green: #2f6a58;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--paper); }
+    body { color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+
+    .meadow {
+      position: relative;
+      overflow: hidden;
+      height: 100svh;
+      min-height: 540px;
+      background: var(--paper);
+    }
+    /* The canvas covers only the lower part of the page, where the meadow is. */
+    .meadow canvas { position: absolute; left: 0; bottom: 0; width: 100%; height: 62%; display: block; touch-action: pan-y; }
+    .copy {
+      position: absolute;
+      left: clamp(24px, 7vw, 128px);
+      top: 12%;
+      max-width: min(34rem, 86vw);
+      pointer-events: none;
+    }
+    .kicker {
+      margin: 0 0 1.4rem;
+      font-size: 0.78rem;
+      font-weight: 650;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+    .wordmark { display: block; width: clamp(220px, 27vw, 430px); height: auto; margin-left: -0.4%; }
+    .tagline {
+      margin: 1.5rem 0 0;
+      font-size: clamp(1.25rem, 2vw, 1.75rem);
+      font-weight: 650;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .sub {
+      margin: 0.8rem 0 0;
+      font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+      line-height: 1.55;
+      color: rgb(29 26 39 / 0.72);
+      max-width: 30rem;
+    }
+    .hint {
+      position: absolute;
+      left: clamp(24px, 7vw, 128px);
+      bottom: 4.5%;
+      margin: 0;
+      font-size: 0.82rem;
+      color: rgb(29 26 39 / 0.64);
+      transition: opacity 0.8s ease;
+    }
+    .hint.gone { opacity: 0; }
+    .fallback { position: absolute; right: 12%; bottom: 10%; width: min(36vh, 40vw); height: auto; }
+    .epigraph {
+      position: absolute;
+      right: clamp(24px, 5vw, 80px);
+      bottom: 4.5%;
+      margin: 0;
+      text-align: right;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: rgb(29 26 39 / 0.66);
+    }
+    .epigraph span {
+      display: block;
+      margin-top: 0.3rem;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgb(29 26 39 / 0.64);
+    }
+    /* Phones: the words first, then the meadow in the space that is left. */
+    @media (max-width: 560px) {
+      .meadow { display: flex; flex-direction: column; height: auto; min-height: 100svh; }
+      .copy { position: relative; left: auto; top: auto; margin: 9svh clamp(24px, 7vw, 128px) 0; }
+      .meadow canvas { position: relative; order: 1; flex: 1 1 0; width: 100%; height: auto; min-height: 260px; }
+      .kicker { font-size: 0.68rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+      .epigraph { display: none; }
+    }
+    /* Phones on their side: the words keep to the left half, and the meadow fits the screen. */
+    @media (max-height: 500px) and (min-width: 561px) {
+      .meadow { min-height: 0; }
+      .copy { top: 8%; max-width: 46vw; }
+      .kicker { margin-bottom: 0.8rem; }
+      .wordmark { width: clamp(180px, 22vw, 300px); }
+      .tagline { margin-top: 0.9rem; font-size: 1.15rem; }
+      .sub { font-size: 0.92rem; margin-top: 0.5rem; }
+      .epigraph { display: none; }
+    }
+
+    /* Fixed layouts for the images render.mjs makes. */
+    [data-layout] .meadow { height: 100vh; min-height: 0; }
+    [data-layout] .meadow canvas { height: 100%; }
+    [data-layout] .hint, [data-layout] .epigraph { display: none; }
+    [data-layout="social"] .copy { left: 76px; top: 120px; max-width: 560px; }
+    [data-layout="social"] .kicker { font-size: 15px; margin-bottom: 26px; }
+    [data-layout="social"] .wordmark { width: 420px; }
+    [data-layout="social"] .tagline { font-size: 32px; margin-top: 28px; }
+    [data-layout="social"] .sub { font-size: 19px; margin-top: 14px; max-width: 470px; }
+    [data-layout="banner"] .copy { left: 64px; top: 92px; max-width: 520px; }
+    [data-layout="banner"] .kicker, [data-layout="banner"] .sub { display: none; }
+    [data-layout="banner"] .wordmark { width: 360px; }
+    [data-layout="banner"] .tagline { font-size: 27px; margin-top: 22px; }
+  </style>
+  <script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+  <section class="meadow">
+    <canvas aria-hidden="true"></canvas>
+    <img class="fallback" src="logo/lapwing-mark.svg" alt="" width="512" height="512" hidden>
+    <div class="copy">
+      <p class="kicker">A browser extension, built on TrackMeNot</p>
+      <img class="wordmark" src="logo/lapwing-wordmark.svg" alt="Lapwing" width="774" height="256">
+      <p class="tagline">Lead them away from what matters.</p>
+      <p class="sub">Lapwing hides your real searches in a crowd of believable decoys, blocks trackers and refuses cookie banners. Free and open source.</p>
+    </div>
+    <p class="hint">Go near the nest, and see where the lapwing leads you.</p>
+    <p class="epigraph">“Far from her nest the lapwing cries away.”<span>Shakespeare, The Comedy of Errors</span></p>
+  </section>
+  <script type="module">
+    import { mountMeadow } from './lapwing-meadow.js';
+
+    // ?layout=social|banner, ?t=<seconds> for one still frame, ?pose=decoy|guard|sleep, ?dpr=<pixels per CSS pixel>
+    const query = new URLSearchParams(location.search);
+    const layout = query.get('layout');
+    if (layout) document.documentElement.dataset.layout = layout;
+    const options = { time: query.has('t') ? Number(query.get('t')) : null };
+    if (query.has('pose')) options.pose = query.get('pose');
+    if (query.has('dpr')) options.pixelRatio = Number(query.get('dpr'));
+    // Where things stand in the meadow's canvas: the nest and the bird across, the ground line down,
+    // and the bird's height, all as shares of the canvas.
+    const meadow = document.querySelector('.meadow');
+    const canvas = meadow.querySelector('canvas');
+    const copy = document.querySelector('.copy');
+    const hint = document.querySelector('.hint');
+    // On touch screens the hint says tap. Set before the layout below measures it.
+    if (matchMedia('(hover: none)').matches) hint.textContent = 'Tap near the nest, and see where the lapwing leads you.';
+    options.layout = (aspect) => {
+      if (aspect >= 1.6) return { nest: 0.22, bird: 0.66, ground: 0.74, size: Math.min(0.53, 0.22 * aspect) };
+      // Narrow screens: the bird as large as the width allows, midway between the words and the hint.
+      const c = canvas.getBoundingClientRect();
+      const top = Math.max(0, copy.getBoundingClientRect().bottom - c.top) / c.height;
+      const bottom = Math.min(c.bottom, hint.getBoundingClientRect().top) - c.top;
+      const free = Math.max(0.4, bottom / c.height - top);
+      const size = Math.min(0.62 * free, 0.4 * aspect);
+      return { nest: 0.22, bird: 0.63, ground: top + free / 2 + size / 2, size };
+    };
+    if (layout === 'social') options.layout = { nest: 0.55, bird: 0.77, ground: 0.84, size: 0.42 };
+    if (layout === 'banner') options.layout = { nest: 0.56, bird: 0.78, ground: 0.86, size: 0.54 };
+
+    const scene = mountMeadow(canvas, options);
+    window.lapwing = scene;
+    if (!scene.ok) document.querySelector('.fallback').hidden = false;
+    // The hint goes once someone has moved the pointer.
+    meadow.addEventListener('pointermove', () => hint.classList.add('gone'), { once: true });
+    // Two frames later the picture is on screen: render.mjs waits for this.
+    requestAnimationFrame(() => requestAnimationFrame(() => { window.lapwingReady = true; }));
+  </script>
+</body>
+</html>

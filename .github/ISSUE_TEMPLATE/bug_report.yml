@@ -1,0 +1,41 @@
+name: Something doesn't work
+description: Lapwing does something wrong, or doesn't do what it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. **Never paste your real searches or your activity log unedited.** Remove anything personal first. Security problems go by email instead: see SECURITY.md.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and its version
+      placeholder: Chrome 131, Brave 1.73, Firefox 134…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Lapwing version
+      description: In your browser's extensions page.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Site or search engine
+      description: Where it happened, if it was on a particular site or engine.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      placeholder: |
+        1. Open …
+        2. Click …

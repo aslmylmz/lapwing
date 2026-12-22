@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Opening the link…</title>
+  <link rel="stylesheet" href="idle.css">
+  <script type="module" src="unwrap.js"></script>
+</head>
+<body>
+  <main id="stopped" hidden>
+    <h1>This link goes through a tracking redirect</h1>
+    <p>Lapwing skips such redirects and opens the destination directly, but this link does not say where it leads.</p>
+    <p class="link" id="link"></p>
+    <p><button type="button" id="continue">Continue through the redirect</button></p>
+  </main>
+</body>
+</html>

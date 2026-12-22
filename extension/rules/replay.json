@@ -1,0 +1,33 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "clarity.ms",
+        "clicktale.net",
+        "contentsquare.com",
+        "contentsquare.net",
+        "crazyegg.com",
+        "decibelinsight.net",
+        "fullstory.com",
+        "hotjar.com",
+        "hotjar.io",
+        "inspectlet.com",
+        "logrocket.io",
+        "lr-ingest.io",
+        "luckyorange.com",
+        "luckyorange.net",
+        "mouseflow.com",
+        "quantummetric.com",
+        "sessioncam.com",
+        "smartlook.cloud",
+        "smartlook.com"
+      ],
+      "domainType": "thirdParty"
+    }
+  }
+]

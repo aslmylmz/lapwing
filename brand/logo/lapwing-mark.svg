@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Lapwing">
+  <defs>
+    <linearGradient id="wing" gradientUnits="userSpaceOnUse" x1="250" y1="250" x2="110" y2="470">
+      <stop offset="0" stop-color="#2f6a58"/>
+      <stop offset="0.55" stop-color="#36506f"/>
+      <stop offset="1" stop-color="#57408a"/>
+    </linearGradient>
+    <clipPath id="headIn"><circle cx="314" cy="188" r="88"/></clipPath>
+    <clipPath id="bodyIn"><ellipse cx="232" cy="318" rx="132" ry="102" transform="rotate(-16 232 318)"/></clipPath>
+    <clipPath id="eyeClip"><path d="M312 194 C324 168 364 162 378 184 C366 206 326 212 312 194 Z"/></clipPath>
+  </defs>
+  <g transform="translate(14 14) scale(0.945)">
+    <ellipse cx="236" cy="474" rx="186" ry="11" fill="#e6dac4"/>
+    <g fill="#e6dac4"><circle cx="28" cy="458" r="10"/><circle cx="12" cy="468" r="6"/><circle cx="42" cy="470" r="7"/></g>
+    <path d="M262 414 L252 468 L272 468" fill="none" stroke="#1d1a27" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Silhouette: crest, tail, body, head -->
+    <g fill="#1d1a27">
+      <path d="M318 98 C290 66 240 62 204 62 C190 62 180 56 176 40 C172 60 188 74 210 78 C246 84 282 96 298 116 Z"/>
+      <path d="M330 104 C316 66 286 46 258 42 C248 40 242 34 242 22 C236 38 244 52 260 58 C286 68 304 90 308 114 Z"/>
+      <path d="M128 280 C100 272 70 270 48 276 C36 280 34 296 44 300 C70 312 100 322 128 326 Z"/>
+      <ellipse cx="232" cy="318" rx="142" ry="112" transform="rotate(-16 232 318)"/>
+      <circle cx="314" cy="188" r="98"/>
+    </g>
+    <path d="M300 418 L308 470 L332 470" fill="none" stroke="#1d1a27" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Belly and face -->
+    <g fill="#fffdf7">
+      <ellipse cx="306" cy="370" rx="130" ry="92" clip-path="url(#bodyIn)"/>
+      <path d="M410 168 C390 140 336 134 298 152 C268 168 258 202 268 230 C280 258 326 272 366 264 C392 258 410 240 414 220 Z" clip-path="url(#headIn)"/>
+    </g>
+    <!-- Beak, open: it is crying -->
+    <g fill="#3a3444" stroke="#1d1a27" stroke-width="16" stroke-linejoin="round" paint-order="stroke">
+      <path d="M402 184 C424 188 446 196 462 208 C444 210 424 209 406 207 Z"/>
+      <path d="M406 214 C424 216 442 220 456 228 C438 234 420 234 402 228 Z"/>
+    </g>
+    <!-- The eye: narrowed, looking back over its shoulder -->
+    <path d="M312 194 C324 168 364 162 378 184 C366 206 326 212 312 194 Z" fill="#fffdf7"/>
+    <g clip-path="url(#eyeClip)">
+      <circle cx="331" cy="189" r="18" fill="#1d1a27"/>
+      <circle cx="325" cy="183" r="5" fill="#fffdf7"/>
+    </g>
+    <path d="M312 194 C324 168 364 162 378 184" fill="none" stroke="#1d1a27" stroke-width="10" stroke-linecap="round"/>
+    <path d="M378 184 C366 206 326 212 312 194" fill="none" stroke="#1d1a27" stroke-width="5" stroke-linecap="round"/>
+    <!-- The drooped wing: spread, trailing on the ground. Not broken, only pretending. -->
+    <path d="M252 244 C214 250 168 270 140 300 C116 326 80 372 56 404 C46 418 50 432 62 432 C70 432 76 428 80 422 C76 440 82 456 96 458 C106 460 112 454 116 446 C116 462 126 472 140 470 C150 468 154 460 156 452 C160 466 172 474 186 468 C196 464 198 456 198 448 C206 458 222 460 232 452 C240 446 242 438 240 432 C254 432 266 420 270 406 C280 380 284 350 280 320 C276 284 268 258 252 244 Z"
+          fill="url(#wing)" stroke="#1d1a27" stroke-width="18" stroke-linejoin="round" paint-order="stroke"/>
+    <g fill="none" stroke="#1d1a27" stroke-linecap="round" stroke-width="5" opacity="0.5">
+      <path d="M80 422 C96 396 112 372 130 352"/>
+      <path d="M116 446 C126 418 138 394 152 374"/>
+      <path d="M156 452 C162 426 170 404 180 386"/>
+      <path d="M198 448 C200 426 204 408 210 394"/>
+      <path d="M240 432 C240 420 240 410 240 400"/>
+      <path d="M148 336 Q168 354 188 342 Q208 362 228 350 Q248 370 270 358"/>
+    </g>
+    <path d="M236 258 C204 266 174 284 154 304" fill="none" stroke="#7fbf98" stroke-width="9" stroke-linecap="round" opacity="0.55"/>
+    <!-- The cry -->
+    <g stroke="#f4b23e" stroke-width="12" stroke-linecap="round">
+      <path d="M480 172 L494 156"/>
+      <path d="M488 206 L510 202"/>
+      <path d="M480 240 L494 254"/>
+    </g>
+  </g>
+</svg>

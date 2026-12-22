@@ -1,0 +1,29 @@
+{
+  "name": "lapwing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lapwing: believable decoy search sessions, tracker blocking and cookie-banner refusal. A Manifest V3 rebuild of TrackMeNot.",
+  "license": "GPL-2.0-only",
+  "author": "Ahmet Selim Yılmaz",
+  "homepage": "https://github.com/aslmylmz/lapwing#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aslmylmz/lapwing.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aslmylmz/lapwing/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "rules": "node tools/gen-rules.mjs",
+    "icons": "node brand/render.mjs --icons",
+    "build": "node tools/build.mjs",
+    "e2e": "node tools/e2e/run.mjs",
+    "e2e:firefox": "node tools/e2e/firefox.mjs",
+    "check": "node tools/gen-rules.mjs --check && node --test test/*.test.mjs"
+  }
+}

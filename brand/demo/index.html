@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lapwing · Interactive extension demo</title>
+  <meta name="description" content="Play a sample decoy session, compare search histories and explore Lapwing’s privacy controls in your browser.">
+  <link rel="icon" href="./lapwing-icon.svg">
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="feather" viewBox="0 0 24 24"><path d="M3 21 15 9M5 19v-6l9-9a4.25 4.25 0 0 1 6 6l-4 4h-4l2 2-3 3z"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 3 8 3v5q0 6-8 10-8-4-8-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M4 7h3m6 0h7M4 17h8m6 0h2"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M7 5v14m10-14v14" stroke-width="4"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.75"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="pie" viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 11 11H10zM14 3v7h7a8 8 0 0 0-7-7Z"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap mast">
+      <img class="logo" src="./lapwing-wordmark.svg" width="129" height="43" alt="Lapwing">
+      <nav aria-label="Explore Lapwing">
+        <button data-view="decoys" aria-pressed="true"><svg><use href="#feather"/></svg>Decoys</button>
+        <button data-view="guard" aria-pressed="false"><svg><use href="#shield"/></svg>Guard</button>
+        <button data-view="controls" aria-pressed="false"><svg><use href="#sliders"/></svg>Controls</button>
+        <button data-view="activity" aria-pressed="false"><svg><use href="#pulse"/></svg>Activity</button>
+      </nav>
+      <a class="source" href="https://github.com/aslmylmz/lapwing" target="_blank" rel="noreferrer"><svg><use href="#code"/></svg>Source code<svg><use href="#arrow"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap stage">
+        <div class="intro">
+          <div class="eyebrow"><i></i> Interactive demo</div>
+          <h1 id="headline">Hide your searches<br><em>in plain sight.</em></h1>
+          <p id="intro">Lapwing mixes your real searches with believable decoy sessions, making your interests harder to pick out.</p>
+          <div class="actions">
+            <button class="primary" id="action"><svg><use href="#play"/></svg><span>Play simulation</span></button>
+            <label class="picker" id="choice">
+              <svg><use href="#user"/></svg><select aria-label="Decoy persona" id="select"></select><svg><use href="#down"/></svg>
+            </label>
+          </div>
+        </div>
+        <div class="scene" aria-hidden="true">
+          <svg class="trail" viewBox="0 0 600 440" preserveAspectRatio="none">
+            <path d="M139 335C176 263 272 321 285 259C297 190 204 226 251 271C307 328 328 218 400 264"/>
+          </svg>
+          <div class="fallback">
+            <svg viewBox="0 0 100 54" class="nest">
+              <g fill="#fff4d6" stroke="#312927" stroke-width="2">
+                <ellipse cx="48" cy="18" rx="11" ry="15"/><ellipse cx="31" cy="22" rx="11" ry="15" transform="rotate(-24 31 22)"/><ellipse cx="67" cy="21" rx="11" ry="15" transform="rotate(28 67 21)"/>
+                <path fill="#b5834e" d="M6 20q44 10 88 0-2 29-44 29T6 20Z"/>
+                <path d="m5 27 26 10m-10 0 20 9m-2-14 18 9m0-3 29-8m-6-2 17-9" stroke="#744527"/>
+              </g>
+            </svg>
+            <img src="./lapwing-mark.svg" alt="">
+          </div>
+          <canvas></canvas>
+          <div class="tag original"><svg><use href="#search"/></svg><span>kyoto train pass</span></div>
+          <div class="tag added"><svg><use href="#feather"/></svg><span>best espresso beans</span></div>
+        </div>
+      </div>
+    </section>
+    <noscript><p class="wrap">Enable JavaScript to play the simulation. You can also read <a href="https://github.com/aslmylmz/lapwing">how Lapwing works</a>.</p></noscript>
+
+    <div class="wrap content">
+      <section id="decoys">
+        <div id="player" hidden>
+          <span id="stageName" role="status"></span>
+          <input id="seek" type="range" aria-label="Simulation time" min="0" max="1000" value="0">
+          <button id="take" class="outline">Take over tab</button>
+          <div id="tab" aria-hidden="true">
+            <div id="query"><svg><use href="#search"/></svg><span></span></div>
+            <div id="results"><s>Sponsored · Shop now</s><strong></strong></div>
+            <div id="article"><div><strong></strong><p></p></div></div>
+          </div>
+        </div>
+        <div class="columns">
+          <div>
+            <div class="heading">
+              <h2><svg><use href="#clock"/></svg>Search activity</h2>
+              <label class="switch"><input id="include" type="checkbox" checked><span></span>With decoys</label>
+            </div>
+            <ol id="feed" aria-label="Sample searches, newest first"></ol>
+            <p class="fine"><svg><use href="#lock"/></svg>Sample data only. This demo never reads or sends searches.</p>
+          </div>
+          <div>
+            <div class="heading">
+              <h2><svg><use href="#pie"/></svg>Search mix</h2>
+              <label class="perspective">
+                <select id="scopeMix" aria-label="Where to count searches">
+                  <option value="engine">Search engine</option>
+                  <option value="history">Local history</option>
+                  <option value="firefox">Firefox profile</option>
+                </select>
+                <svg><use href="#down"/></svg>
+              </label>
+            </div>
+            <div class="mix">
+              <div class="ring"><div><strong id="total"></strong>searches</div></div>
+              <dl>
+                <div><dt>Your searches</dt><dd id="yourCount"></dd></div>
+                <div><dt>Decoy searches</dt><dd id="decoyCount"></dd></div>
+              </dl>
+            </div>
+            <p id="impact" aria-live="polite"></p>
+            <p id="limit" class="muted"></p>
+          </div>
+        </div>
+        <details>
+          <summary>Why the bird drops a wing</summary>
+          <p>A lapwing draws attention away from its eggs by pretending to have a broken wing. With animation enabled, move near the nest or tap it to see the act. In your browser, a decoy gives the search engine another interest to follow.</p>
+          <p>Decoys start only when you opt in. This sped-up example uses Lapwing’s actual query planner and invented searches about Kyoto. The labels are here to explain the mix. A search engine doesn’t receive them. The percentage measures a share of queries, never a probability of staying private.</p>
+        </details>
+        <details>
+          <summary>Personas, search engines and typing</summary>
+          <p>Pick from eight built-in personas, create one from seed phrases or import and export JSON. Templates and a Markov chain keep names and topics consistent across 3–5 queries. An optional local model can reword them via Ollama or a compatible server on this computer. On failure the original text stays.</p>
+          <p>Choose Google, Bing, Yahoo, DuckDuckGo or add an engine. Lapwing can match your engine’s domain and language. It types into the search box, sometimes corrects a typo, and can open 1–2 organic results, scroll, read for 8–45 seconds by default and go back. Clicks and reading time are adjustable.</p>
+          <p>On Chrome, Brave and Edge, optional “Genuine clicks and keys” uses the browser debugger on search pages. It shows a warning bar and you can stop it immediately. Sites visited from results can still recognize scripted events.</p>
+        </details>
+        <details>
+          <summary>Timing, limits and early stops</summary>
+          <p>Bursts alternate with quiet spells over the day. A search can prompt a burst on the same engine using only the time and engine. By default, decoys slow down when you’re idle and stop when the screen locks.</p>
+          <table><thead><tr><th>Intensity</th><th>Hourly cap</th><th>Daily cap</th></tr></thead><tbody id="limits"></tbody></table>
+          <p>Editable filters exclude sensitive subjects and sites where signed-in activity could show. Decoys skip ads, sponsored results, PDFs, downloads and next-page links. A CAPTCHA pauses the engine for 30 minutes, doubling up to a day on repeats. Lapwing never solves it. Resume manually or let it wait. Two sessions without usable links trigger a layout warning and a switch to other engines when available. “Try again” clears it.</p>
+        </details>
+        <details>
+          <summary>Tabs, cookies and history cleanup</summary>
+          <p>Use a muted tab in a grey group or a minimized window. You can watch. Click, type, scroll or navigate to take over the tab. A collapsed group can freeze it, so Lapwing waits up to a minute. Decoy entries are removed from history by default, and kept out of form suggestions. Your prior visits stay. Chrome can still show recently closed tabs.</p>
+          <p>Shared cookies mix searches into the same profile and can put decoys in account history. Firefox defaults to a separate container, so signed-in cookies stay apart and your usual cookie profile gets less noise. Guard allows trackers in the decoy tab by default to spread the noise. You can disable that. Brave Shields may still block them.</p>
+        </details>
+      </section>
+
+      <section id="guard" hidden>
+        <div class="columns">
+          <div>
+            <div class="heading"><h2><svg><use href="#shield"/></svg>Sample page</h2><span class="muted">garden.example</span></div>
+            <p id="blocked" role="status"></p>
+            <ul class="rows" id="categories"></ul>
+            <p class="fine">Toggle a category to let its requests through. These counts come from a fictional page.</p>
+          </div>
+          <div>
+            <div class="heading"><h2>What reaches the site</h2></div>
+            <ul class="rows" id="siteResults"></ul>
+            <button class="outline" id="wipe">Wipe tracking cookies</button>
+            <p id="wiped" class="muted" role="status">The sample starts with two tracking IDs and a sign-in cookie.</p>
+          </div>
+        </div>
+        <details><summary>Cookie choices across 38 platforms and 14 languages</summary>
+          <p>Guard uses a reject button, opens settings or switches off optional purposes, including legitimate interest. Necessary cookies stay. It never accepts. An overlay with no refusal can be hidden without sending an answer. Show it again per site or rerun rejection from the popup. A hidden wall can still leave content unavailable.</p>
+          <p>Wipe known tracker cookies, IDs and old consent records once, daily, weekly or monthly. Sign-ins and opt-outs stay. Site storage is cleaned on the next visit within 30 days. Unrecognized names, caches, session storage and IndexedDB can survive.</p>
+        </details>
+        <details><summary>Blocking, cleaner links and your own lists</summary>
+          <p>Guard starts on after website access. It blocks third-party requests and gives Google Analytics and Tag Manager harmless stand-ins so waiting pages can continue. Your lists can block domains or load them without cookies in either direction. Paste entries or import a file. Switch Guard off per site if something breaks. Global Privacy Control still signals your preference.</p>
+          <p>Guard removes tracking parameters and bypasses redirectors when the link contains its destination. A server-side short link may still track clicks. Firefox can check DNS aliases for known trackers posing as site subdomains, except through proxies. Tracking from a site’s own servers can still get through.</p>
+        </details>
+      </section>
+
+      <section id="controls" hidden>
+        <div class="heading"><h2><svg><use href="#sliders"/></svg><span id="scope"></span></h2><button class="outline" id="resetControls">Reset example</button></div>
+        <p id="accountStatus" role="status"></p>
+        <div class="settings" id="settings"></div>
+        <details><summary>How changes and restoration work</summary>
+          <p>At your request Lapwing opens the settings pages for the first signed-in Google account, reads each switch, turns off known controls and checks again. It skips settings already off, pauses when the tab is hidden and hands unfamiliar pages to you. You can stop or close the tab. It never runs on the sign-in page or deletes saved history.</p>
+          <p>“Put back” revisits only settings it changed. You decide whether to turn each back on. Previously chosen ad topics may be lost. Google still receives your requests. Gemini history, Gmail smart features, connected apps and Safe Browsing stay as they were.</p>
+          <p>Browser changes require the optional privacy permission on Chrome, Brave or Edge. Address-bar suggestions are optional. “Put back” or removing the extension restores browser choices.</p>
+        </details>
+      </section>
+
+      <section id="activity" hidden>
+        <div class="columns">
+          <div><div class="heading"><h2><svg><use href="#pulse"/></svg>Session log</h2><button id="clear" class="outline">Clear log</button></div>
+            <ol id="log" class="rows"></ol>
+          </div>
+          <div><div class="heading"><h2>Sample totals</h2></div><ul id="metrics" class="rows"></ul></div>
+        </div>
+        <details><summary>What stays on your device</summary>
+          <p>Try different personas in Decoys to add sessions. The demo keeps at most 12 entries in memory until you reload. The extension has an optional local log of the last 200 sessions, counts by engine and persona, a seven-day topic diversity report and per-page Guard totals. It records early stops such as a CAPTCHA, disconnection, a closed tab or a takeover. You can clear the log.</p>
+          <p>Real search counts use the engine and time only. Lapwing has no telemetry, remote AI or remote rule updates. Actual decoy visits and requested settings changes reach their destinations. Firefox checks aliases with its existing resolver. This simulation makes none of those requests.</p>
+        </details>
+      </section>
+      <footer><span>Chrome, Edge &amp; Brave 121+ · Firefox 128+</span><a href="https://github.com/aslmylmz/lapwing#install" target="_blank" rel="noreferrer">Installation guide <svg><use href="#arrow"/></svg></a></footer>
+    </div>
+  </main>
+</body>
+</html>
