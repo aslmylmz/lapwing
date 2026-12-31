@@ -14,7 +14,7 @@ To check a real release, install the previous CRX from the Extensions page in a 
 
 ## Set up signing once
 
-Only the maintainer needs the signing key. **Keep a secure backup outside the checkout.** A different key gives the extension a different ID and can't update existing installations. Never put a key in `extension/`, `dist/`, a release or a pull request.
+Only the maintainer needs the signing key. **Keep a secure backup outside the checkout.** A different key gives the extension a different ID and can't update existing installations. The official releases have the ID `kajackcpjfinhmcpioijnlbecdffddmo`. Never put a key in `extension/`, `dist/`, a release or a pull request.
 
 Use the existing project key if there is one. Otherwise, to make an RSA key once, from the repository root:
 

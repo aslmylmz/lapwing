@@ -10,7 +10,7 @@ It is an independent rebuild of [TrackMeNot](https://www.cs.nyu.edu/trackmenot/)
 
 Why the name: a lapwing protects its nest by pretending to have a broken wing, so that intruders follow it away from the eggs. Lapwing does the same for your searches.
 
-Version 1.0.0, for Chrome, Edge and Brave 121 or later, and Firefox 128 or later. Free and open source under the GNU GPL, version 2.
+Version 1.0.1, for Chrome, Edge and Brave 121 or later, and Firefox 128 or later. Free and open source under the GNU GPL, version 2.
 
 ## Screenshots
 
@@ -105,7 +105,7 @@ Keep the folder somewhere that isn't synced, so not on a Desktop kept in iCloud,
 
 **Firefox (version 128 or later)**
 
-Until Lapwing is signed by Mozilla, Firefox can only load it for one session. Unzip `lapwing-firefox-1.0.0.zip` from the [latest release](https://github.com/aslmylmz/lapwing/releases/latest), or build it with `npm run build`. Then open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and pick `manifest.json` in that folder.
+Until Lapwing is signed by Mozilla, Firefox can only load it for one session. Unzip `lapwing-firefox-1.0.1.zip` from the [latest release](https://github.com/aslmylmz/lapwing/releases/latest), or build it with `npm run build`. Then open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and pick `manifest.json` in that folder.
 
 **On first run,** a welcome page asks for access to websites. Guard is on from the start. Decoys stay off until you start them.
 

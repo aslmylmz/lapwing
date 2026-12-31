@@ -1,6 +1,6 @@
 {
   "name": "lapwing",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Lapwing: believable decoy search sessions, tracker blocking and cookie-banner refusal. A Manifest V3 rebuild of TrackMeNot.",
   "license": "GPL-2.0-only",

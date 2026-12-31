@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Lapwing",
   "short_name": "Lapwing",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Hides your real searches among believable decoy research sessions, blocks trackers and refuses cookie banners. Built on TrackMeNot.",
   "author": "Ahmet Selim Yılmaz; based on TrackMeNot by Daniel C. Howe and Helen Nissenbaum",
   "minimum_chrome_version": "121",
