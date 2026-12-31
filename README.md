@@ -40,7 +40,7 @@ The screenshots use test data from the offline mock server that the end-to-end t
 | Browser settings | No | Turns off the browser's own ad and tracking switches (Chromium) |
 | Local AI | No | Optional rewording by a model on your own computer, loopback only |
 | Dashboard | A query log | Counts, topic diversity, blocked requests per page, a log that explains every early stop |
-| Tests | None | 195 unit tests and offline end-to-end runs in Chrome and Firefox |
+| Tests | None | 197 unit tests and offline end-to-end runs in Chrome and Firefox |
 
 ## What it does
 
@@ -90,7 +90,7 @@ In Chrome, Edge and Brave, the same page can also turn off the browser's own ad 
 
 **Chrome, Edge, Brave and other Chromium browsers (version 121 or later)**
 
-**Signed CRX (where supported).** If the [latest release](https://github.com/aslmylmz/lapwing/releases/latest) includes a `.crx`, download it, open your browser's Extensions page, turn on Developer mode and drag the file onto the page. The browser can then update Lapwing without an unpacked folder. See [where this has been tested](docs/signed-releases.md#browser-check). If your browser refuses it, use the ZIP instead.
+**Signed CRX (where supported).** If the [latest release](https://github.com/aslmylmz/lapwing/releases/latest) includes a `.crx`, right-click it and choose **Save link as…**. After a normal click, Chrome and Chromium may reject the file and delete it. Then open your browser's Extensions page, turn on Developer mode and drag the file onto the page. The browser can then update Lapwing without an unpacked folder. See [where this has been tested](docs/signed-releases.md#browser-check). Chrome and Brave turn it off on Windows and macOS. Use the ZIP there, and in any other browser that refuses it.
 
 **Already using an unpacked copy?** The CRX is a separate installation. Your settings won't move across automatically. Don't run both copies together or remove the old one before noting any settings and lists you want to keep.
 

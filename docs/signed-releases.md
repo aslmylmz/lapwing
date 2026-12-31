@@ -6,7 +6,9 @@ The signed `.crx` is optional. Only its copy of the Chromium manifest has an `up
 
 Tested on **Debian 13 (arm64)** with **Chromium 156.0.8078.159** and **Vivaldi 8.3.4191.64**. In fresh profiles, both installed a signed 1.0.0 test build and updated it to a signed 1.0.1 test build. Both kept the same extension ID, the Low intensity setting and a site on Guard's allowlist.
 
-This used a disposable key and a local HTTPS server reproducing GitHub's redirects. The browser's own update check was triggered manually, rather than waiting for its timer. These were test builds, not official releases. The live feed, other systems and other browsers haven't been verified. [Chrome restricts off-store installation](https://developer.chrome.com/docs/extensions/how-to/distribute/host-on-linux); the ZIP remains available.
+This used a disposable key and a local HTTPS server reproducing GitHub's redirects. The browser's own update check was triggered manually, rather than waiting for its timer. These were test builds, not official releases. The live feed hasn't been verified.
+
+Earlier test packages, signed in the same format but with another feed address, updated themselves after a browser restart in Chrome 159, Brave 159 and Chromium 156 on Debian 13 and in Chromium 159 on macOS. All settings were kept. On macOS, Chrome 159 and Brave 159 turned the package off. Windows and Edge haven't been tested. [Chrome restricts off-store installation](https://developer.chrome.com/docs/extensions/how-to/distribute/host-on-linux); the ZIP remains available.
 
 To check a real release, install the previous CRX from the Extensions page in a fresh profile with Developer mode on. Change a setting and add a site to Guard's allowlist. Close Lapwing's pages. Once the new release is **Latest**, use **Update** on the Extensions page. Verify the version, ID and both settings without reinstalling.
 
