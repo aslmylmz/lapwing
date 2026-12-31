@@ -185,8 +185,10 @@ test('per-browser manifests', () => {
   const chrome = manifestFor('chrome', manifest);
   assert.deepEqual(chrome.background, { service_worker: 'background.js', type: 'module' });
   assert.equal(chrome.browser_specific_settings, undefined);
+  assert.equal(chrome.update_url, undefined, 'only the signed CRX checks for updates');
 
   const firefox = manifestFor('firefox', manifest);
+  assert.equal(firefox.update_url, undefined);
   assert.deepEqual(firefox.background, { scripts: ['background.js'], type: 'module' });
   assert.equal(firefox.minimum_chrome_version, undefined);
   for (const p of ['tabGroups', 'debugger']) {

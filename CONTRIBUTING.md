@@ -29,6 +29,8 @@ npm run e2e:firefox  # headless Firefox
 
 [How Lapwing works](docs/how-it-works.md) maps the code to what it does.
 
+For the optional signed Chromium package, see [Signed releases](docs/signed-releases.md). Ordinary builds and tests need no key.
+
 ## Rules every change must keep
 
 These were deliberate choices. A pull request that breaks one will not be merged, however useful it is otherwise.

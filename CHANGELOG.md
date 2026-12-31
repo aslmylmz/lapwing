@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- An optional [signed Chromium package](docs/signed-releases.md) with browser-managed updates from GitHub Releases. The Chromium and Firefox ZIPs stay the same.
 - Privacy Badger's lists, ready to load in Settings › Guard › Your lists: a block list and a cookie list, in `extras/privacy-badger/`. They come from EFF's Privacy Badger, keep its license (GNU GPL, version 3 or later) and are not part of the extension. `npm run lists:privacy-badger` rebuilds them from EFF's current data.
 
 ## 1.0.0 (2026-12-22)

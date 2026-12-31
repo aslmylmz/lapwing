@@ -1,6 +1,9 @@
 # Build output and packages
 dist/
 *.zip
+*.crx
+*.pem
+*.key
 node_modules/
 _metadata/
 
