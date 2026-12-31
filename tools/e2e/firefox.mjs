@@ -333,16 +333,26 @@ try {
   const serpHits = server.hits((h) => h.t >= T0 && h.host === 'search.example' && h.path === '/search');
   const qOf = (h) => new URLSearchParams(h.search).get('q');
   // Going back to a results page refetches it: Firefox keeps no-store pages out of its back/forward cache.
-  const typed = serpHits.slice(1).filter((h) => h.referer?.startsWith('http://search.example/search'));
-  check(
-    'every query reached the engine; reformulations typed into its search box',
-    done.every((q) => serpHits.some((h) => qOf(h) === q.text)) && typed.length >= 1,
-    `${serpHits.length} results-page loads for ${done.length} queries, ${typed.length} typed`,
-  );
+  check('every query reached the engine', done.every((q) => serpHits.some((h) => qOf(h) === q.text)), `${serpHits.length} results-page loads for ${done.length} queries`);
   // Article pages are only ever navigated to. (Sec-Fetch-Dest would say so, but
   // browsers send Sec-Fetch-* only to secure origins, and these are http:.)
   const clickHits = server.hits((h) => h.t >= T0 && /^\/page\/\d+$/.test(h.path));
   check('click-throughs happened as link clicks from the results page', entry.clicks >= 1 && clickHits.length === entry.clicks, `${clickHits.length} visits, ${entry.clicks} clicks`);
+  // Chance decides whether a reformulation is typed or loaded, and about 1 session in 22 types none. Then another one has to.
+  const typed = () => server.hits((h) => h.t >= T0 && h.host === 'search.example' && h.path === '/search' && h.referer?.startsWith('http://search.example/search')).length;
+  let sessions = 1;
+  for (; typed() === 0 && sessions < 3; sessions++) {
+    const t = Date.now();
+    await call('runNow');
+    await waitUntil(
+      async () => {
+        const status = await call('getStatus');
+        return !status.session && status.lastSession?.at >= t - 1000;
+      },
+      { timeoutMs: 240000, intervalMs: 400, label: 'another session' },
+    );
+  }
+  check('reformulations are typed into the engine’s own search box', typed() >= 1, `${typed()} typed in ${sessions} session(s)`);
   const history = await ext(`(async () => {
     const items = await browser.history.search({ text: '', startTime: ${T0}, maxResults: 1000 });
     const results = await Promise.all(${JSON.stringify(RESULTS)}.map(async (url) => (await browser.history.getVisits({ url })).map((v) => v.visitTime)));
