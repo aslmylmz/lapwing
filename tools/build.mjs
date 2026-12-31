@@ -5,6 +5,7 @@
  * Builds browser-specific packages from extension/:
  *   dist/chrome/   + dist/lapwing-chrome-<version>.zip
  *   dist/firefox/  + dist/lapwing-firefox-<version>.zip
+ *   --crx adds a signed CRX and update.xml (see docs/signed-releases.md).
  * The source manifest loads unpacked in Chrome as-is (it carries both
  * background keys); the builds trim it per browser. Zips are reproducible
  * (sorted entries, fixed timestamps) and need no dependencies.
@@ -16,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { manifestFor } from './manifest.mjs';
+import { signedRelease } from './crx.mjs';
 import { bringUpToDate, writeIfChanged } from './folder.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -46,6 +48,7 @@ function walk(dir, base = dir) {
   const out = [];
   for (const name of readdirSync(dir).sort()) {
     if (name.startsWith('.')) continue;
+    if (/\.(pem|key)$/i.test(name)) throw new Error('Keep signing keys outside extension/');
     const full = path.join(dir, name);
     if (statSync(full).isDirectory()) out.push(...walk(full, base));
     else out.push(path.relative(base, full).split(path.sep).join('/'));
@@ -127,8 +130,8 @@ function zip(files) {
   return Buffer.concat([...locals, cd, end]);
 }
 
-// Refuse to package stale rulesets.
-execFileSync(process.execPath, [path.join(ROOT, 'tools/gen-rules.mjs'), '--check'], { stdio: 'inherit' });
+// Refuse to package stale rulesets. Only the signing step reads stdin.
+execFileSync(process.execPath, [path.join(ROOT, 'tools/gen-rules.mjs'), '--check'], { stdio: ['ignore', 'inherit', 'inherit'] });
 
 const source = JSON.parse(readFileSync(path.join(SRC, 'manifest.json'), 'utf8'));
 const zipName = (target) => `lapwing-${target}-${source.version}.zip`;
@@ -147,4 +150,15 @@ for (const target of TARGETS) {
   const file = path.join(DIST, zipName(target));
   writeIfChanged(file, zip(files));
   console.log(`built ${path.relative(ROOT, out)}/ and ${path.relative(ROOT, file)} (${(statSync(file).size / 1024).toFixed(0)} KB)`);
+  if (target === 'chrome' && process.argv.includes('--crx')) {
+    if (process.stdin.isTTY) throw new Error('Pass the signing key on stdin, not the command line');
+    const { name, id, crx, xml } = signedRelease(files, zip, {
+      pem: readFileSync(0),
+      expectedId: process.env.CRX_EXTENSION_ID,
+      repository: process.env.GITHUB_REPOSITORY ?? 'aslmylmz/lapwing',
+    });
+    writeIfChanged(path.join(DIST, name), crx);
+    writeIfChanged(path.join(DIST, 'update.xml'), Buffer.from(xml));
+    console.log(`built dist/${name} and dist/update.xml (extension ID: ${id})`);
+  }
 }

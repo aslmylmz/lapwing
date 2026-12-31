@@ -9,13 +9,14 @@ Only these, and only as described:
 - **The decoy browsing.** Decoy searches on the search engines you enabled, and visits to 1 or 2 of their organic results. This traffic is the point of decoys: it is meant to be seen.
 - **Google's settings pages,** when you press the button in Settings › Google. Lapwing opens them in a tab in front of you and presses "Turn off" there, as you would.
 - **Name lookups for disguised trackers (Firefox only).** To find trackers disguised as a site's own subdomains, Lapwing asks where such a name really points. It asks the resolver Firefox already uses for that same request. Requests that go through a proxy are never looked up.
+- **Updates (signed CRX only).** The browser checks GitHub Releases for new versions and downloads the signed package when needed. GitHub and its download servers see the connection's IP address. The browser may include the extension ID, installed version and browser details. Lapwing sends no searches, settings or activity log with these requests. The ZIPs have no such update URL.
 - **The optional local model.** If you turn on rewording by a language model, Lapwing sends it the decoy query, the persona's name, the topic and the session's earlier decoy queries. Only addresses on your own computer are accepted (localhost, 127.0.0.1, [::1]). Anything else is refused before a request is made, and a redirect counts as a failure.
 
 ## What never leaves your computer
 
 - Your own searches. Lapwing never reads or stores them. When a search of yours starts a burst of decoys, only the engine and the time are used.
 - Your browsing history, your settings, your counts, your activity log and your lists.
-- Anything about you, to anyone. There are no calls home: no analytics, no telemetry, no crash reports and no remote rule updates. Query generation is local, from templates and Markov chains. A unit test scans the code for network calls.
+- Lapwing collects no analytics, telemetry or crash reports. There are no calls home and no remote rule updates. Query generation is local, from templates and Markov chains. A unit test scans the code for network calls.
 
 ## What stays on your computer
 

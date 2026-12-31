@@ -78,7 +78,7 @@ In Chrome, Edge and Brave, the same page can also turn off the browser's own ad 
 
 ## The privacy promise
 
-- **Nothing leaves your computer** except the decoy browsing itself and, when you press the button for it, visits to Google's settings pages. In Firefox, the lookups for disguised trackers go to the resolver Firefox already uses for the same requests.
+- **Your searches and settings stay on your computer.** Decoys visit real sites and you can ask Lapwing to visit Google's settings pages. In Firefox, lookups for disguised trackers go to the resolver Firefox already uses. With the signed CRX only, the browser checks GitHub for updates.
 - **No calls home.** Queries are made on your computer from templates and Markov chains. No analytics, no telemetry, no remote AI and no remote rule updates. A unit test scans the code for network calls.
 - **The optional model stays on your computer.** Only addresses on this computer are accepted. Anything else is refused before a request is made.
 - **Never Accept, never an ad.** Lapwing never clicks Accept on a cookie banner, and decoys never click an ad.
@@ -90,7 +90,13 @@ In Chrome, Edge and Brave, the same page can also turn off the browser's own ad 
 
 **Chrome, Edge, Brave and other Chromium browsers (version 121 or later)**
 
-1. Download `lapwing-chrome-1.0.0.zip` from the [latest release](https://github.com/aslmylmz/lapwing/releases/latest) and unzip it. Or build it yourself: `npm run build` makes `dist/chrome`. It needs Node 20 or later and nothing else.
+**Signed CRX (where supported).** If the [latest release](https://github.com/aslmylmz/lapwing/releases/latest) includes a `.crx`, download it, open your browser's Extensions page, turn on Developer mode and drag the file onto the page. The browser can then update Lapwing without an unpacked folder. See [where this has been tested](docs/signed-releases.md#browser-check). If your browser refuses it, use the ZIP instead.
+
+**Already using an unpacked copy?** The CRX is a separate installation. Your settings won't move across automatically. Don't run both copies together or remove the old one before noting any settings and lists you want to keep.
+
+**ZIP (manual updates).**
+
+1. Download the Chromium ZIP (`lapwing-chrome-<version>.zip`) from the [latest release](https://github.com/aslmylmz/lapwing/releases/latest) and unzip it. Or build it yourself: `npm run build` makes `dist/chrome`. It needs Node 20 or later and nothing else.
 2. Open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and select the folder.
 
 The browser lists "Access the page debugger backend" among the permissions. It is there for "Genuine clicks and keys" and goes unused while that is off; browsers don't let an extension ask for it later. To do without it, delete the line `"debugger",` from `manifest.json` in the folder before you load it. Everything else works the same, and that switch disappears from Settings.
@@ -121,7 +127,7 @@ Honest limits are part of a privacy tool.
 ## Development
 
 ```sh
-npm test             # 195 unit tests (node:test, no dependencies)
+npm test             # 197 unit tests (node:test, no dependencies)
 npm run check        # the rules are up to date, then the unit tests
 npm run rules        # regenerate rules/*.json from data/trackers.js
 npm run build        # dist/chrome, dist/firefox and two reproducible zips

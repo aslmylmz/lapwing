@@ -1,0 +1,52 @@
+# Immutable releases cannot accept new assets after publication. Prepare all
+# of them together and leave publication (and the switch to Latest) to the owner.
+name: Draft signed release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: draft-signed-release
+
+jobs:
+  draft:
+    if: github.ref == 'refs/heads/main'
+    environment: crx-signing
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm run check
+      - name: Require a new version
+        run: |
+          version=$(node -p "require('./extension/manifest.json').version")
+          if git show-ref --quiet --verify "refs/tags/v$version"; then
+            echo "Version $version already has a tag. Bump the version first." >&2
+            exit 1
+          fi
+      - name: Build both ZIPs, sign the CRX and generate the feed
+        env:
+          CRX_PRIVATE_KEY: ${{ secrets.CRX_PRIVATE_KEY }}
+          CRX_EXTENSION_ID: ${{ vars.CRX_EXTENSION_ID }}
+        run: |
+          : "${CRX_PRIVATE_KEY:?Set the signing environment secret}"
+          : "${CRX_EXTENSION_ID:?Set the expected extension ID}"
+          printf '%s' "$CRX_PRIVATE_KEY" | env -u CRX_PRIVATE_KEY node tools/build.mjs --crx
+      - name: Attach only the release files to a new draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./extension/manifest.json').version")
+          cd dist
+          files=("lapwing-chrome-$version.zip" "lapwing-firefox-$version.zip" "lapwing-chrome-$version.crx" update.xml)
+          sha256sum "${files[@]}" > SHA256SUMS.txt
+          gh release create "v$version" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --draft --title "Lapwing $version" "${files[@]}" SHA256SUMS.txt
